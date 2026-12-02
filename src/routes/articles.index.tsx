@@ -15,7 +15,16 @@ export const Route = createFileRoute('/articles/')({
 
 // ---- YOUR ARTICLES LIST (add new articles here later) ----
 const articles = [
-    {
+  {
+  link: '/articles/selling-a-condo-in-miami',
+  photo: '/articlephoto5.jpg',
+  photoAlt: 'Bright modern Miami waterfront condo with HOA documents prepared for a property sale',
+  label: 'Miami Condo Seller Guide',
+  title: 'Selling a Condo in Miami: HOA Documents, Reserves and What Buyers Ask For',
+  preview:
+    'Selling a condo in Miami? Learn which HOA documents to prepare, how reserves and special assessments affect buyers, and what building rules can mean for your sale.',
+},  
+  {
     link: '/articles/getting-your-miami-home-ready-to-sell-before-the-holidays',
     photo: '/articlephoto4.jpg',
     photoAlt: 'Bright, clean living room ready for a home sale in Miami',
