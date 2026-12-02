@@ -60,7 +60,7 @@ export function Footer() {
               <li><a href="tel:+13059045613" className="hover:text-gold-600 transition">(305) 904-5613</a></li>
               <li><a href="mailto:jose.anzola@compass.com" className="hover:text-gold-600 transition">jose.anzola@compass.com</a></li>
               <li>Miami &amp; South Florida</li>
-              <li><Link to="/contact" className="hover:text-gold-600 transition">Schedule a Consultation</Link></li>
+              <li><a href="https://calendar.app.google/ZShjrGpbacHPYxZR9" target="_blank" rel="noopener noreferrer" className="hover:text-gold-600 transition">Schedule a Consultation</a></li>
             </ul>
           </div>
         </div>
