@@ -308,9 +308,14 @@ function Sell() {
               Get My Home Valuation
               <ArrowRightIcon className="w-4 h-4 ml-2" />
             </Link>
-            <Link to="/contact" className="btn-gold-outline px-8 py-4 rounded-lg text-base">
-              Schedule a Consultation
-            </Link>
+           <a
+  href="https://calendar.app.google/ZShjrGpbacHPYxZR9"
+  target="_blank"
+  rel="noopener noreferrer"
+  className="btn-gold hidden sm:inline-block px-5 py-2.5 rounded-lg text-sm"
+>
+  Schedule a Consultation
+</a>
           </div>
         </div>
       </section>
