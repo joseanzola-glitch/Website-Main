@@ -96,13 +96,14 @@ export function Header() {
                   {link.label}
                 </Link>
               ))}
-              <Link
-                to="/contact"
-                onClick={() => setMenuOpen(false)}
-                className="btn-gold text-center px-6 py-3 rounded-lg mt-4"
-              >
-                Schedule a Call
-              </Link>
+              <a
+  href="https://calendar.app.google/ZShjrGpbacHPYxZR9"
+  target="_blank"
+  rel="noopener noreferrer"
+  className="btn-gold hidden sm:inline-block px-5 py-2.5 rounded-lg text-sm"
+>
+  Schedule a Call
+</a>
               <a
                 href="tel:+13059045613"
                 onClick={() => setMenuOpen(false)}
