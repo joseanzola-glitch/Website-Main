@@ -3,6 +3,7 @@ import { HeadContent, Outlet, Scripts, createRootRoute } from '@tanstack/react-r
 import { Header } from '../components/Header'
 import { Footer } from '../components/Footer'
 import { ChatWidget } from '../components/ChatWidget'
+import { MobileActionBar } from '../components/MobileActionBar'
 
 import '../styles.css'
 
@@ -59,8 +60,10 @@ function RootComponent() {
       <main>
         <Outlet />
       </main>
-      <Footer />
+            <Footer />
+      <div className="h-16 md:hidden" />
       <ChatWidget />
+      <MobileActionBar />
     </>
   )
 }
