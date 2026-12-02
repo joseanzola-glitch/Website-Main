@@ -76,7 +76,7 @@ function Sell() {
   rel="noopener noreferrer"
   className="btn-gold hidden sm:inline-block px-5 py-2.5 rounded-lg text-sm"
 >
-  Schedule a Call
+  Book an appointment
 </a>
             </div>
           </div>
