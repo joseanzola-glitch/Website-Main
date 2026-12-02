@@ -106,10 +106,14 @@ function HeroSection() {
             <HomeIcon className="w-5 h-5 mr-2" />
             View Listings
           </Link>
-          <Link to="/contact" className="btn-gold-outline px-8 py-4 rounded-lg text-base backdrop-blur-sm">
-            <CalendarIcon className="w-5 h-5 mr-2" />
-            Schedule a Consultation
-          </Link>
+          <a
+  href="https://calendar.app.google/ZShjrGpbacHPYxZR9"
+  target="_blank"
+  rel="noopener noreferrer"
+  className="btn-gold hidden sm:inline-block px-5 py-2.5 rounded-lg text-sm"
+>
+  Schedule a Call
+</a>
         </div>
 
         <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-luxury-600 text-xs tracking-[0.15em] uppercase font-medium">
