@@ -70,10 +70,14 @@ function Sell() {
                 <PhoneIcon className="w-4 h-4 mr-2" />
                 Call (305) 904-5613
               </a>
-              <Link to="/contact" className="btn-ghost px-6 py-3 rounded-lg text-sm">
-                <CalendarIcon className="w-4 h-4 mr-2" />
-                Book Appointment
-              </Link>
+              <a
+  href="https://calendar.app.google/ZShjrGpbacHPYxZR9"
+  target="_blank"
+  rel="noopener noreferrer"
+  className="btn-gold hidden sm:inline-block px-5 py-2.5 rounded-lg text-sm"
+>
+  Schedule a Call
+</a>
             </div>
           </div>
 
@@ -312,7 +316,7 @@ function Sell() {
   href="https://calendar.app.google/ZShjrGpbacHPYxZR9"
   target="_blank"
   rel="noopener noreferrer"
-  className="btn-gold hidden sm:inline-block px-5 py-2.5 rounded-lg text-sm"
+  className="btn-gold hidden sm:inline-block px-8 py-4 rounded-lg text-base"
 >
   Schedule a Consultation
 </a>
