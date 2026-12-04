@@ -430,34 +430,34 @@ function BuyerProcessSection() {
 function TestimonialsSection() {
   const testimonials = [
     {
-      text: "¡Jose G. Anzola es un agente excepcional! Hizo que nuestra primera mudanza a Miami fuera tranquila, guiándonos en todo, desde la selección del vecindario hasta la negociación final. Manejó con facilidad las complejidades de los seguros y las inspecciones, asegurando que consiguiéramos el mejor trato posible. También intervino de manera proactiva cuando surgieron algunos obstáculos, demostrando gran capacidad para resolver problemas y excelente manejo de las relaciones. Recomendamos ampliamente a Jose por su experiencia y su dedicación incansable a sus clientes.",
+      text: "Jose G. Anzola is an outstanding agent! He made our first move to Miami stress free by guiding us through everything from neighborhood selection to the final negotiation. He handled the complexities of insurance and inspections with ease, ensuring we got the best possible deal. He also proactively jumped in when there were some headwinds showing great ability to problem solve and excellent relationship management. We highly recommend Jose for his expertise and tireless dedication to his clients.",
       name: 'Guillermo Donayre',
-      role: 'Cliente',
+      role: 'Client',
     },
     {
-      text: "El equipo es increíble. Vendieron mis propiedades en tiempo récord e hicieron que todo el proceso fuera muy fácil. Gracias por todo.",
+      text: "The team is incredible. They sold my properties in record time, and they made the entire process super easy. Thank you for everything.",
       name: 'Alfredo Schael',
-      role: 'Vendedor',
+      role: 'Seller',
     },
     {
-      text: "Jose y Krystyna hicieron un excelente trabajo durante la venta de nuestra propiedad en la prestigiosa zona de Coral Ridge, en Fort Lauderdale. Nos acompañaron paso a paso y nos ayudaron a superar con éxito muchos obstáculos. Siempre estuvieron disponibles y respondieron con rapidez. Nos sentimos apoyados e informados durante todo el proceso. Estamos muy satisfechos y recomendamos ampliamente a su equipo.",
+      text: "Jose and Krystyna did an excellent job during the sales process of our property in the prestigious Coral Ridge section of Fort Lauderdale. They assisted us step by step and helped us overcome many hurdles successfully. They were always available and very responsive. We felt supported and educated throughout the process. We are very pleased and highly recommend their team.",
       name: 'Elfie Wagner',
-      role: 'Vendedora, Coral Ridge',
+      role: 'Seller, Coral Ridge',
     },
     {
-      text: "Un amigo de la familia de toda la vida me recomendó a Jose. Durante todo el proceso fue muy conocedor y servicial. Me explicó cada detalle con claridad. Su profesionalismo es de primer nivel y estoy muy feliz de haberlos elegido.",
+      text: "Jose was referred to me by a longtime family friend. Throughout the entire process he was very knowledgeable and helpful. He explained every detail clearly. Their professionalism is top tier and I am very happy I chose them.",
       name: 'Sharon Johnson',
-      role: 'Cliente',
+      role: 'Client',
     },
     {
-      text: "Recientemente tuve la oportunidad de co-listar una casa con Jose y fue una experiencia fantástica. Es receptivo, proactivo y un gran compañero de equipo. Trabajamos juntos para lograr el mejor resultado posible para nuestro vendedor.",
+      text: "I recently had the opportunity to co-list a home with Jose and it was a fantastic experience. He is responsive, proactive, and a great team player. We worked together to get the best possible result for our seller.",
       name: 'Gerardo Gonzalez',
-      role: 'Agente Co-listador',
+      role: 'Co-listing Agent',
     },
     {
-      text: "Trabajar con Jose y Krystyna fue una verdadera bendición. Jose me guió en cada paso y me mantuvo informada en todo momento. Superó mis expectativas e hizo que un proceso estresante se sintiera manejable. Elegirlo fue la mejor decisión que tomé.",
+      text: "Working with Jose and Krystyna was truly a blessing. Jose guided me through every step and kept me informed at all times. He over-delivered and made a stressful process feel manageable. Choosing him was the best decision I made.",
       name: 'Obradella Rudolph',
-      role: 'Cliente',
+      role: 'Client',
     },
   ]
 
@@ -471,7 +471,7 @@ function TestimonialsSection() {
             La confianza de vendedores, compradores e inversionistas.
           </h2>
           <p className="text-luxury-500 text-lg max-w-2xl mx-auto font-light">
-            Historias reales de clientes reales en todo el sur de Florida. Testimonios traducidos del inglés.
+            Historias reales de clientes reales en todo el sur de Florida.
           </p>
         </div>
 
