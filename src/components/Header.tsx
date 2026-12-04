@@ -1,6 +1,7 @@
 import { Link, useLocation } from '@tanstack/react-router'
 import { useState } from 'react'
 import { PhoneIcon } from './Icons'
+import { getLanguageInfo, pageLink } from '../lib/language'
 
 /*
   LANGUAGE SUPPORT
