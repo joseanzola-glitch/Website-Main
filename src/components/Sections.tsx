@@ -1,6 +1,72 @@
 import { Link } from '@tanstack/react-router'
 import { ArrowRightIcon, PhoneIcon, CalendarIcon, HomeIcon } from './Icons'
 
+/*
+  LANGUAGE SUPPORT
+  CTABanner, StatsBar and TrustStrip now accept an optional "lang" setting.
+  - No setting (or lang="en")  -> English, exactly as before
+  - lang="es"                  -> Spanish
+
+  The English pages don't need any change.
+*/
+type Lang = 'en' | 'es'
+
+/*
+  SPANISH PAGE LINKS
+  The Spanish Sell and Contact pages don't exist yet, so for now the
+  Spanish banner points to the English pages. When they are created,
+  change these two lines to '/es/sell' and '/es/contact'.
+*/
+const SPANISH_LINKS = {
+  sell: '/sell',
+  contact: '/contact',
+}
+
+const TEXT = {
+  en: {
+    cta: {
+      title: 'Ready to make your next move?',
+      description: 'Whether buying, selling, or investing — the first step starts with a conversation.',
+      sell: 'Sell a Home',
+      book: 'Book Appointment',
+    },
+    stats: [
+      { value: '20 Under 40', label: 'Recognition' },
+      { value: '$100M+', label: 'In Sales Volume' },
+      { value: '240+', label: 'Clients Served' },
+      { value: '5.0', label: 'Google Rating' },
+    ],
+    trust: [
+      'Compass',
+      'Licensed Realtor',
+      '20 Under 40 Honoree',
+      'Real Estate Investor',
+      'Equal Housing',
+    ],
+  },
+  es: {
+    cta: {
+      title: '¿Listo para dar el siguiente paso?',
+      description: 'Ya sea que compre, venda o invierta, el primer paso es una conversación.',
+      sell: 'Vender mi Casa',
+      book: 'Agendar una Cita',
+    },
+    stats: [
+      { value: '20 Under 40', label: 'Reconocimiento' },
+      { value: '$100M+', label: 'En Volumen de Ventas' },
+      { value: '240+', label: 'Clientes Atendidos' },
+      { value: '5.0', label: 'Calificación en Google' },
+    ],
+    trust: [
+      'Compass',
+      'Realtor Licenciado',
+      'Galardonado 20 Under 40',
+      'Inversionista Inmobiliario',
+      'Igualdad en la Vivienda',
+    ],
+  },
+}
+
 export function SectionHeading({
   eyebrow,
   title,
@@ -34,7 +100,11 @@ export function SectionHeading({
   )
 }
 
-export function CTABanner() {
+export function CTABanner({ lang = 'en' }: { lang?: Lang }) {
+  const t = TEXT[lang].cta
+  const sellLink = lang === 'es' ? SPANISH_LINKS.sell : '/sell'
+  const contactLink = lang === 'es' ? SPANISH_LINKS.contact : '/contact'
+
   return (
     <section className="relative py-20 px-6 overflow-hidden bg-white">
       <div
@@ -46,19 +116,19 @@ export function CTABanner() {
       />
       <div className="relative max-w-5xl mx-auto text-center">
         <h2 className="font-serif text-3xl md:text-5xl font-bold text-luxury-950 mb-6">
-          Ready to make your next move?
+          {t.title}
         </h2>
         <p className="text-luxury-600 text-lg mb-10 max-w-xl mx-auto font-light">
-          Whether buying, selling, or investing — the first step starts with a conversation.
+          {t.description}
         </p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
-          <Link to="/sell" className="btn-gold px-8 py-4 rounded-lg text-base tracking-wide inline-flex items-center justify-center gap-2">
+          <Link to={sellLink} className="btn-gold px-8 py-4 rounded-lg text-base tracking-wide inline-flex items-center justify-center gap-2">
             <HomeIcon className="w-5 h-5" />
-            Sell a Home
+            {t.sell}
           </Link>
-          <Link to="/contact" className="btn-gold-outline px-8 py-4 rounded-lg text-base tracking-wide inline-flex items-center justify-center gap-2">
+          <Link to={contactLink} className="btn-gold-outline px-8 py-4 rounded-lg text-base tracking-wide inline-flex items-center justify-center gap-2">
             <CalendarIcon className="w-5 h-5" />
-            Book Appointment
+            {t.book}
           </Link>
         </div>
       </div>
@@ -66,13 +136,8 @@ export function CTABanner() {
   )
 }
 
-export function StatsBar() {
-  const stats = [
-    { value: '20 Under 40', label: 'Recognition' },
-    { value: '$100M+', label: 'In Sales Volume' },
-    { value: '240+', label: 'Clients Served' },
-    { value: '5.0', label: 'Google Rating' },
-  ]
+export function StatsBar({ lang = 'en' }: { lang?: Lang }) {
+  const stats = TEXT[lang].stats
   return (
     <section className="border-y border-luxury-950/10 bg-ivory-100">
       <div className="max-w-6xl mx-auto px-6 py-10 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
@@ -87,19 +152,20 @@ export function StatsBar() {
   )
 }
 
-export function TrustStrip() {
+export function TrustStrip({ lang = 'en' }: { lang?: Lang }) {
+  const [compass, licensed, honoree, investor, housing] = TEXT[lang].trust
   return (
     <div className="border-t border-luxury-950/10 bg-white">
       <div className="max-w-6xl mx-auto px-6 py-8 flex flex-wrap items-center justify-center gap-x-10 gap-y-4 text-luxury-400 text-xs tracking-widest uppercase font-medium">
-        <span>Compass</span>
+        <span>{compass}</span>
         <span className="text-gold-500/40">•</span>
-        <span>Licensed Realtor</span>
+        <span>{licensed}</span>
         <span className="text-gold-500/40">•</span>
-        <span>20 Under 40 Honoree</span>
+        <span>{honoree}</span>
         <span className="text-gold-500/40">•</span>
-        <span>Real Estate Investor</span>
+        <span>{investor}</span>
         <span className="text-gold-500/40">•</span>
-        <span>Equal Housing</span>
+        <span>{housing}</span>
       </div>
     </div>
   )
