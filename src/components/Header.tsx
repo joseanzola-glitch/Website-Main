@@ -9,15 +9,8 @@ import { getLanguageInfo, pageLink } from '../lib/language'
   - addresses that start with /es  -> Spanish menu
   - everything else                -> English menu (unchanged)
   The EN | ES button switches between the two.
-
-  SPANISH PAGES THAT EXIST
-  Only list a page here AFTER its Spanish file has been created.
-  '/' is the Home page (/es). When we create the Spanish Sell page
-  (es.sell.tsx), add '/sell' to this list, and so on.
-  Menu links and the EN | ES button use this list so nobody lands on a page that doesn't exist.
+  Which pages exist in Spanish is set in src/lib/language.ts
 */
-const SPANISH_PAGES = ['/']
-
 const navLinks = [
   { en: 'Sell', es: 'Vender', to: '/sell' },
   { en: 'Buy', es: 'Comprar', to: '/buy' },
@@ -42,35 +35,21 @@ const TEXT = {
   },
 }
 
-// Turns an English page address into its Spanish address (e.g. '/sell' -> '/es/sell')
-function toSpanishAddress(path: string) {
-  return path === '/' ? '/es' : '/es' + path
-}
-
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
 
   // Work out which language the visitor is looking at
   const { pathname } = useLocation()
-  const cleanPath = pathname.length > 1 && pathname.endsWith('/') ? pathname.slice(0, -1) : pathname
-  const isSpanish = cleanPath === '/es' || cleanPath.startsWith('/es/')
-  const lang: 'en' | 'es' = isSpanish ? 'es' : 'en'
+  const { lang, englishPath, spanishPath } = getLanguageInfo(pathname)
+  const isSpanish = lang === 'es'
   const t = TEXT[lang]
-
-  // The English version of the current page
-  const englishPath = isSpanish ? cleanPath.replace(/^\/es/, '') || '/' : cleanPath
 
   // Where the EN and ES buttons go
   const enButtonLink = englishPath
-  const esButtonLink = isSpanish
-    ? cleanPath
-    : SPANISH_PAGES.includes(englishPath)
-      ? toSpanishAddress(englishPath)
-      : '/es'
+  const esButtonLink = spanishPath
 
   // Where a normal menu link goes (Spanish page if it exists, otherwise the English page)
-  const localLink = (path: string) =>
-    isSpanish && SPANISH_PAGES.includes(path) ? toSpanishAddress(path) : path
+  const localLink = (path: string) => pageLink(path, lang)
 
   const homeLink = isSpanish ? '/es' : '/'
 
