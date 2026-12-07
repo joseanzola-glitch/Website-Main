@@ -1,39 +1,116 @@
-/*
-  LANGUAGE HELPER
-  This is the ONE place that says which pages exist in Spanish.
+import { createFileRoute } from '@tanstack/react-router'
+import { ContactForm } from '../components/Forms'
+import {
+  PhoneIcon,
+  MailIcon,
+  MapPinIcon,
+  CalendarIcon,
+  InstagramIcon,
+  LinkedInIcon,
+  FacebookIcon,
+  GoogleIcon,
+} from '../components/Icons'
 
-  Only add a page to the list below AFTER its Spanish file has been created.
-    '/'     = the Home page  (Spanish address: /es)
-    '/sell' = the Sell page  (Spanish address: /es/sell)
+export const Route = createFileRoute('/es/contact')({
+  component: ContactEs,
+  head: () => ({
+    meta: [
+      { title: 'Contacte a Jose Anzola | Compass Bienes Raíces en Miami' },
+      {
+        name: 'description',
+        content: 'Póngase en contacto con Jose Anzola, agente inmobiliario de Compass en Miami. Teléfono, correo electrónico, formulario de contacto y citas.',
+      },
+    ],
+  }),
+})
 
-  The header, footer, banner and Spanish Home page all read this list,
-  so a menu or button only points to a Spanish page once it exists.
-*/
-export const SPANISH_PAGES = ['/', '/sell', '/contact']
+function ContactEs() {
+  return (
+    <div className="bg-white text-luxury-950">
+      <section className="py-20 md:py-28 px-6">
+        <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-14 lg:gap-20">
+          <div>
+            <div className="text-gold-600 font-semibold uppercase tracking-[0.2em] text-xs mb-4">Contacto</div>
+            <div className="gold-divider mb-6" />
+            <h1 className="font-serif text-4xl md:text-6xl font-bold mb-6 leading-[1.05]">
+              Hablemos de su próximo paso.
+            </h1>
+            <p className="text-luxury-600 text-lg leading-relaxed mb-10">
+              Ya sea que compre, venda o invierta, comuníquese y Jose le responderá
+              personalmente, generalmente en cuestión de horas.
+            </p>
 
-export type Lang = 'en' | 'es'
+            <div className="space-y-5 mb-10">
+              <a href="tel:+13059045613" className="flex items-center gap-5 group">
+                <div className="w-14 h-14 rounded-xl bg-gold-400/10 flex items-center justify-center group-hover:bg-gold-400/20 transition-colors">
+                  <PhoneIcon className="w-6 h-6 text-gold-600" />
+                </div>
+                <div>
+                  <div className="text-xs text-luxury-400 uppercase tracking-wider mb-0.5">Llame o Envíe un Texto</div>
+                  <div className="text-luxury-950 font-semibold text-lg">(305) 904-5613</div>
+                </div>
+              </a>
 
-// '/sell' -> '/es/sell'   and   '/' -> '/es'
-export function toSpanishAddress(path: string) {
-  return path === '/' ? '/es' : '/es' + path
-}
+              <a href="mailto:jose.anzola@compass.com" className="flex items-center gap-5 group">
+                <div className="w-14 h-14 rounded-xl bg-gold-400/10 flex items-center justify-center group-hover:bg-gold-400/20 transition-colors">
+                  <MailIcon className="w-6 h-6 text-gold-600" />
+                </div>
+                <div>
+                  <div className="text-xs text-luxury-400 uppercase tracking-wider mb-0.5">Correo Electrónico</div>
+                  <div className="text-luxury-950 font-semibold text-lg">jose.anzola@compass.com</div>
+                </div>
+              </a>
 
-// Works out the language of the page the visitor is on, plus the EN and ES versions of that page
-export function getLanguageInfo(pathname: string) {
-  const clean = pathname.length > 1 && pathname.endsWith('/') ? pathname.slice(0, -1) : pathname
-  const isSpanish = clean === '/es' || clean.startsWith('/es/')
-  const lang: Lang = isSpanish ? 'es' : 'en'
-  const englishPath = isSpanish ? clean.replace(/^\/es/, '') || '/' : clean
-  const spanishPath = isSpanish
-    ? clean
-    : SPANISH_PAGES.includes(englishPath)
-      ? toSpanishAddress(englishPath)
-      : '/es'
-  return { lang, englishPath, spanishPath }
-}
+              <div className="flex items-center gap-5">
+                <div className="w-14 h-14 rounded-xl bg-gold-400/10 flex items-center justify-center">
+                  <MapPinIcon className="w-6 h-6 text-gold-600" />
+                </div>
+                <div>
+                  <div className="text-xs text-luxury-400 uppercase tracking-wider mb-0.5">Zona de Servicio</div>
+                  <div className="text-luxury-950 font-semibold text-lg">Miami y el Sur de Florida</div>
+                </div>
+              </div>
+            </div>
 
-// On Spanish pages: the Spanish address if that page exists, otherwise the English page.
-// On English pages: always the English address.
-export function pageLink(path: string, lang: Lang) {
-  return lang === 'es' && SPANISH_PAGES.includes(path) ? toSpanishAddress(path) : path
+            <div>
+              <div className="text-xs text-luxury-400 uppercase tracking-wider mb-3">Siga a Jose</div>
+              <div className="flex gap-3">
+               {[
+                  { icon: <InstagramIcon className="w-4 h-4" />, href: 'https://www.instagram.com/joseganzola/', label: 'Instagram' },
+                  { icon: <GoogleIcon className="w-4 h-4" />, href: 'https://share.google/2FjYHiwE7J4ev4Uyx', label: 'Google' },
+                  { icon: <LinkedInIcon className="w-4 h-4" />, href: 'https://www.linkedin.com/in/jose-anzola/', label: 'LinkedIn' },
+                  { icon: <FacebookIcon className="w-4 h-4" />, href: 'https://www.facebook.com/profile.php?id=61575098395033', label: 'Facebook' },
+                ].map((s) => (
+                  <a
+                    key={s.label}
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={s.label}
+                    className="w-10 h-10 rounded-full bg-luxury-950/5 border border-luxury-950/10 flex items-center justify-center text-luxury-500 hover:text-gold-600 hover:border-gold-400/30 transition"
+                  >
+                    {s.icon}
+                  </a>
+                ))}
+              </div>
+            </div>
+
+            <div className="border-t border-luxury-950/10 pt-8 mt-10">
+              <p className="text-luxury-400 text-xs tracking-wider uppercase mb-2">Corretaje de</p>
+              <p className="text-luxury-950 font-semibold text-lg">Compass Real Estate</p>
+              <p className="text-luxury-400 text-sm">Miami, Florida</p>
+            </div>
+          </div>
+
+          <div className="luxury-card rounded-2xl p-8 lg:p-10 self-start">
+            <h2 className="font-serif text-2xl font-bold text-luxury-950 mb-2">Envíe un Mensaje</h2>
+            <p className="text-luxury-500 text-sm mb-7">
+              Complete el formulario y Jose se pondrá en contacto con usted en un plazo de 24 horas.
+            </p>
+            <ContactForm theme="light" />
+          </div>
+        </div>
+      </section>
+    </div>
+  )
 }
