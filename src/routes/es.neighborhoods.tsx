@@ -28,8 +28,8 @@ export const Route = createFileRoute('/es/neighborhoods')({
 })
 
 /*
-  The links below go to the individual neighborhood pages, which are
-  still in English for now.
+  Each link goes to the Spanish neighborhood page if it exists, otherwise
+  to the English one. Which pages exist in Spanish is set in src/lib/language.ts
 */
 const neighborhoods = [
   {
@@ -147,7 +147,7 @@ function NeighborhoodsEs() {
             una casa.
           </p>
           <p className="text-luxury-400 text-sm italic mt-4">
-            Nota: las páginas de cada vecindario están disponibles, por ahora, solo en inglés.
+            Nota: algunas páginas de vecindarios están disponibles, por ahora, solo en inglés.
           </p>
         </div>
       </section>
@@ -159,7 +159,7 @@ function NeighborhoodsEs() {
             {neighborhoods.map((neighborhood) => (
               <Link
                 key={neighborhood.name}
-                to={neighborhood.link}
+                to={pageLink(neighborhood.link, 'es')}
                 className="group block bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300"
               >
                 <div className="relative aspect-[4/3] overflow-hidden bg-luxury-100">
@@ -215,7 +215,7 @@ function NeighborhoodsEs() {
             {neighborhoods.map((neighborhood) => (
               <Link
                 key={neighborhood.name}
-                to={neighborhood.link}
+                to={pageLink(neighborhood.link, 'es')}
                 className="text-gold-600 font-semibold hover:underline py-2"
               >
                 Bienes Raíces en {neighborhood.name} →
