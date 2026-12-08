@@ -1,15 +1,13 @@
+
 /*
   LANGUAGE HELPER
+
   This is the ONE place that says which pages exist in Spanish.
 
   Only add a page to the list below AFTER its Spanish file has been created.
-    '/'                              = Home page (Spanish address: /es)
-    '/sell'                          = Sell page (Spanish address: /es/sell)
-    '/neighborhoods/miami-dade'      = Miami-Dade directory
-    '/neighborhoods/broward'         = Broward directory
 
   The header, footer, banner and Spanish Home page all read this list,
-  so a menu or button only points to a Spanish page once it exists.
+  so a menu or button only points to a Spanish page when that page exists.
 */
 
 export const SPANISH_PAGES = [
@@ -19,8 +17,12 @@ export const SPANISH_PAGES = [
   '/about',
   '/buy',
   '/neighborhoods',
+
+  // Neighborhood directories
   '/neighborhoods/miami-dade',
   '/neighborhoods/broward',
+
+  // Miami-Dade neighborhoods
   '/aventura',
   '/buena-vista',
   '/coral-gables',
@@ -32,17 +34,23 @@ export const SPANISH_PAGES = [
   '/silver-bluff',
   '/south-miami',
   '/the-roads',
+
+  // Broward neighborhoods
+  '/neighborhoods/coral-ridge',
+  '/neighborhoods/hollywood',
+  '/neighborhoods/hallandale-beach',
+  '/neighborhoods/pembroke-pines',
+  '/neighborhoods/coral-springs',
+  '/neighborhoods/pompano-beach',
+  '/neighborhoods/davie',
 ]
 
 export type Lang = 'en' | 'es'
 
-// '/sell' -> '/es/sell' and '/' -> '/es'
 export function toSpanishAddress(path: string) {
   return path === '/' ? '/es' : '/es' + path
 }
 
-// Works out the language of the page the visitor is on,
-// plus the EN and ES versions of that page.
 export function getLanguageInfo(pathname: string) {
   const clean =
     pathname.length > 1 && pathname.endsWith('/')
@@ -50,9 +58,12 @@ export function getLanguageInfo(pathname: string) {
       : pathname
 
   const isSpanish = clean === '/es' || clean.startsWith('/es/')
+
   const lang: Lang = isSpanish ? 'es' : 'en'
 
-  const englishPath = isSpanish ? clean.replace(/^\/es/, '') || '/' : clean
+  const englishPath = isSpanish
+    ? clean.replace(/^\/es/, '') || '/'
+    : clean
 
   const spanishPath = isSpanish
     ? clean
@@ -63,9 +74,6 @@ export function getLanguageInfo(pathname: string) {
   return { lang, englishPath, spanishPath }
 }
 
-// On Spanish pages: the Spanish address if that page exists,
-// otherwise the English page.
-// On English pages: always the English address.
 export function pageLink(path: string, lang: Lang) {
   return lang === 'es' && SPANISH_PAGES.includes(path)
     ? toSpanishAddress(path)
