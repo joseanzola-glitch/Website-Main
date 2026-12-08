@@ -1,3 +1,4 @@
+
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { ArrowRightIcon } from '../components/Icons'
 
@@ -24,29 +25,6 @@ export const Route = createFileRoute('/es/neighborhoods')({
   }),
   component: NeighborhoodsPage,
 })
-
-const counties = [
-  {
-    name: 'Miami-Dade County',
-    description:
-      'Explore vecindarios diversos, desde comunidades residenciales tranquilas hasta zonas urbanas, distritos culturales y propiedades frente al agua.',
-    image: '/images/neighborhoods/coral-gables.jpg',
-    imageAlt: 'Residencia y vegetación tropical en Miami-Dade County',
-    link: '/es/neighborhoods/miami-dade',
-    count: '11 vecindarios',
-    areas: 'Coral Gables, Miami Shores, Aventura y más',
-  },
-  {
-    name: 'Broward County',
-    description:
-      'Descubra comunidades costeras, vecindarios familiares y zonas residenciales con una variedad de estilos de vida y opciones inmobiliarias.',
-    image: '/images/neighborhoods/coral-ridge.jpg',
-    imageAlt: 'Vecindario residencial en Broward County',
-    link: '/es/neighborhoods/broward',
-    count: '7 vecindarios',
-    areas: 'Coral Ridge, Hollywood, Davie y más',
-  },
-]
 
 function NeighborhoodsPage() {
   return (
@@ -85,46 +63,85 @@ function NeighborhoodsPage() {
           </div>
 
           <div className="grid gap-8 md:grid-cols-2">
-            {counties.map((county) => (
-              <Link
-                key={county.name}
-                to={county.link as any}
-                className="group overflow-hidden rounded-sm border border-gray-200 bg-white transition-shadow duration-300 hover:shadow-xl"
-              >
-                <div className="relative aspect-[16/10] overflow-hidden">
-                  <img
-                    src={county.image}
-                    alt={county.imageAlt}
-                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-transparent" />
+            <Link
+              to="/es/neighborhoods/miami-dade"
+              className="group overflow-hidden rounded-sm border border-gray-200 bg-white transition-shadow duration-300 hover:shadow-xl"
+            >
+              <div className="relative aspect-[16/10] overflow-hidden">
+                <img
+                  src="/images/neighborhoods/coral-gables.jpg"
+                  alt="Residencia y vegetación tropical en Miami-Dade County"
+                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-transparent" />
 
-                  <div className="absolute bottom-6 left-6 text-white">
-                    <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-white/80">
-                      {county.count}
-                    </p>
-                    <h3 className="font-serif text-3xl md:text-4xl">
-                      {county.name}
-                    </h3>
-                  </div>
-                </div>
-
-                <div className="p-7 md:p-8">
-                  <p className="mb-5 text-sm leading-7 text-gray-600">
-                    {county.description}
+                <div className="absolute bottom-6 left-6 text-white">
+                  <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-white/80">
+                    11 vecindarios
                   </p>
-
-                  <p className="mb-6 text-xs font-medium uppercase tracking-wide text-gray-500">
-                    {county.areas}
-                  </p>
-
-                  <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-gold-700">
-                    Explorar Vecindarios
-                    <ArrowRightIcon />
-                  </span>
+                  <h3 className="font-serif text-3xl md:text-4xl">
+                    Miami-Dade County
+                  </h3>
                 </div>
-              </Link>
-            ))}
+              </div>
+
+              <div className="p-7 md:p-8">
+                <p className="mb-5 text-sm leading-7 text-gray-600">
+                  Explore vecindarios diversos, desde comunidades
+                  residenciales tranquilas hasta zonas urbanas, distritos
+                  culturales y propiedades frente al agua.
+                </p>
+
+                <p className="mb-6 text-xs font-medium uppercase tracking-wide text-gray-500">
+                  Coral Gables, Miami Shores, Aventura y más
+                </p>
+
+                <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-gold-700">
+                  Explorar Vecindarios
+                  <ArrowRightIcon />
+                </span>
+              </div>
+            </Link>
+
+            <Link
+              to="/es/neighborhoods/broward"
+              className="group overflow-hidden rounded-sm border border-gray-200 bg-white transition-shadow duration-300 hover:shadow-xl"
+            >
+              <div className="relative aspect-[16/10] overflow-hidden">
+                <img
+                  src="/images/neighborhoods/coral-ridge.jpg"
+                  alt="Vecindario residencial en Broward County"
+                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-transparent" />
+
+                <div className="absolute bottom-6 left-6 text-white">
+                  <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-white/80">
+                    7 vecindarios
+                  </p>
+                  <h3 className="font-serif text-3xl md:text-4xl">
+                    Broward County
+                  </h3>
+                </div>
+              </div>
+
+              <div className="p-7 md:p-8">
+                <p className="mb-5 text-sm leading-7 text-gray-600">
+                  Descubra comunidades costeras, vecindarios familiares y
+                  zonas residenciales con una variedad de estilos de vida y
+                  opciones inmobiliarias.
+                </p>
+
+                <p className="mb-6 text-xs font-medium uppercase tracking-wide text-gray-500">
+                  Coral Ridge, Hollywood, Davie y más
+                </p>
+
+                <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-gold-700">
+                  Explorar Vecindarios
+                  <ArrowRightIcon />
+                </span>
+              </div>
+            </Link>
           </div>
         </div>
       </section>
