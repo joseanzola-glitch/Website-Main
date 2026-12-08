@@ -1,272 +1,231 @@
+import { Link } from '@tanstack/react-router'
+import { ArrowRightIcon } from './Icons'
+import { getBrowardNeighborhood } from '../lib/broward'
+import { pageLink } from '../lib/language'
+import type { Lang } from '../lib/language'
 
-import { createFileRoute, Link } from '@tanstack/react-router'
-import { ArrowRightIcon } from '../components/Icons'
+/*
+  One shared layout for every Broward neighborhood page.
+  The words for each neighborhood come from src/lib/broward.ts
+  The labels used on every page (buttons, headings) are below.
+*/
+const TEXT = {
+  en: {
+    back: '← All Neighborhoods',
+    discover: 'Discover the Neighborhood',
+    welcome: (n: string) => `Welcome to ${n}`,
+    highlightsEyebrow: 'Neighborhood Highlights',
+    highlightsTitle: (n: string) => `What Makes ${n} Distinctive?`,
+    forHomeowners: 'For Homeowners',
+    sellTitle: (n: string) => `Selling a Home in ${n}`,
+    valuation: 'Request a Home Valuation',
+    forBuyers: 'For Home Buyers',
+    buyTitle: (n: string) => `Buying a Home in ${n}`,
+    ask: (n: string) => `Ask Jose About ${n}`,
+    connect: "Let's Connect",
+    closingTitle: (n: string) => `Explore Real Estate Opportunities in ${n}`,
+    closingBody: (n: string) =>
+      `Whether you're preparing to sell your home or exploring properties in ${n}, connect with Jose to discuss your real estate goals.`,
+    contact: 'Contact Jose',
+    alt: (n: string, city: string) => `${n} neighborhood in ${city}`,
+  },
+  es: {
+    back: '← Todos los Vecindarios',
+    discover: 'Descubra el Vecindario',
+    welcome: (n: string) => `Bienvenido a ${n}`,
+    highlightsEyebrow: 'Aspectos Destacados del Vecindario',
+    highlightsTitle: (n: string) => `¿Qué Hace Distinto a ${n}?`,
+    forHomeowners: 'Para Propietarios',
+    sellTitle: (n: string) => `Vender una Casa en ${n}`,
+    valuation: 'Solicite una Valoración de su Casa',
+    forBuyers: 'Para Compradores',
+    buyTitle: (n: string) => `Comprar una Casa en ${n}`,
+    ask: (n: string) => `Pregunte a Jose sobre ${n}`,
+    connect: 'Conectemos',
+    closingTitle: (n: string) => `Explore las Oportunidades Inmobiliarias en ${n}`,
+    closingBody: (n: string) =>
+      `Ya sea que se prepare para vender su casa o explore propiedades en ${n}, comuníquese con Jose para hablar de sus metas inmobiliarias.`,
+    contact: 'Contacte a Jose',
+    alt: (n: string, city: string) => `Vecindario ${n} en ${city}`,
+  },
+}
 
-export const Route = createFileRoute('/neighborhoods')({
-  component: Neighborhoods,
-  head: () => ({
-    meta: [
-      {
-        title: 'Miami Neighborhoods | Buy, Sell & Home Values | Jose Anzola',
-      },
-      {
-        name: 'description',
-        content:
-          'Explore Miami neighborhoods, local real estate, and home values. Thinking of selling in Coral Gables, Doral, Miami Shores, or nearby? Connect with Jose Anzola at Compass.',
-      },
-      {
-        property: 'og:title',
-        content: 'Explore Miami Neighborhoods | Jose Anzola',
-      },
-      {
-        property: 'og:description',
-        content:
-          'Discover 11 distinctive Miami-area neighborhoods and explore your options for buying or selling real estate with Jose Anzola at Compass.',
-      },
-    ],
-  }),
-})
+export function NeighborhoodPage({ slug, lang }: { slug: string; lang: Lang }) {
+  const n = getBrowardNeighborhood(slug)
+  if (!n) return null
 
-const neighborhoods = [
-  {
-    name: 'Shenandoah',
-    location: 'Miami, Florida',
-    description:
-      'Historic character, established residential streets, and distinctive Miami homes.',
-    image: '/images/neighborhoods/shenandoah.jpg',
-    link: '/shenandoah',
-  },
-  {
-    name: 'The Roads',
-    location: 'Miami, Florida',
-    description:
-      'Tree-lined streets and residential living near Brickell and Downtown Miami.',
-    image: '/images/neighborhoods/the-roads.jpg',
-    link: '/the-roads',
-  },
-  {
-    name: 'Silver Bluff',
-    location: 'Miami, Florida',
-    description:
-      'An established residential community near Coral Way and Coconut Grove.',
-    image: '/images/neighborhoods/silver-bluff.jpg',
-    link: '/silver-bluff',
-  },
-  {
-    name: 'Coral Gables',
-    location: 'Coral Gables, Florida',
-    description:
-      'Mediterranean-inspired architecture, beautiful streets, and distinctive homes.',
-    image: '/images/neighborhoods/coral-gables.jpg',
-    link: '/coral-gables',
-  },
-  {
-    name: 'Doral',
-    location: 'Doral, Florida',
-    description:
-      'Modern residential communities, beautiful parks, shopping, dining, and a dynamic Miami-Dade lifestyle.',
-    image: '/images/neighborhoods/doral.jpg',
-    link: '/doral',
-  },
-  {
-    name: 'Buena Vista',
-    location: 'Miami, Florida',
-    description:
-      'Historic homes, tree-lined streets, and residential charm near the Miami Design District.',
-    image: '/images/neighborhoods/buena-vista.jpg',
-    link: '/buena-vista',
-  },
-  {
-    name: 'Edgewater',
-    location: 'Miami, Florida',
-    description:
-      'Waterfront condominiums, Biscayne Bay views, and contemporary urban living near Downtown Miami.',
-    image: '/images/neighborhoods/edgewater.jpg',
-    link: '/edgewater',
-  },
-  {
-    name: 'Miami Shores',
-    location: 'Miami Shores, Florida',
-    description:
-      'Established residential streets, distinctive architecture, and neighborhood charm near Biscayne Bay.',
-    image: '/images/neighborhoods/miami-shores.jpg',
-    link: '/miami-shores',
-  },
-  {
-    name: 'Aventura',
-    location: 'Aventura, Florida',
-    description:
-      'Luxury waterfront residences, condominium communities, premier shopping, and coastal convenience.',
-    image: '/images/neighborhoods/aventura.jpg',
-    link: '/aventura',
-  },
-  {
-    name: 'South Miami',
-    location: 'South Miami, Florida',
-    description:
-      'Tree-lined residential streets, local restaurants, and a vibrant downtown with convenient transit access.',
-    image: '/images/neighborhoods/south-miami.jpg',
-    link: '/south-miami',
-  },
-  {
-    name: 'Miami Springs',
-    location: 'Miami Springs, Florida',
-    description:
-      'Historic architecture, established residential neighborhoods, and distinctive community character.',
-    image: '/images/neighborhoods/miami-springs.jpg',
-    link: '/miami-springs',
-  },
-]
+  const c = n[lang]
+  const t = TEXT[lang]
+  const name = n.name
+  const contactLink = pageLink('/contact', lang)
 
-function Neighborhoods() {
   return (
     <div className="bg-white text-luxury-950">
-      {/* Page introduction */}
-      <section className="py-20 md:py-28 px-6">
-        <div className="max-w-5xl mx-auto text-center">
-          <div className="text-gold-600 font-semibold uppercase tracking-[0.2em] text-xs mb-4">
-            Explore South Florida
-          </div>
-          <div className="gold-divider mx-auto mb-6" />
+      {/* Hero */}
+      <section className="relative min-h-[440px] md:min-h-[560px] flex items-end overflow-hidden bg-luxury-950">
+        <img
+          src={n.image}
+          alt={t.alt(name, n.city)}
+          className="absolute inset-0 w-full h-full object-cover"
+        />
 
-          <h1 className="font-serif text-4xl md:text-6xl font-bold mb-6">
-            Explore Miami's
-            <span className="block text-gradient-gold mt-2">
-              Neighborhoods
-            </span>
+        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/35 to-black/20" />
+
+        <div className="relative z-10 w-full max-w-6xl mx-auto px-6 pb-16 md:pb-20 text-white">
+          <Link
+            to={pageLink('/neighborhoods', lang)}
+            className="inline-block text-sm text-white/80 hover:text-white mb-6"
+          >
+            {t.back}
+          </Link>
+
+          <p className="text-xs uppercase tracking-[0.25em] text-white/80 mb-4">
+            {n.city}
+          </p>
+
+          <h1 className="font-serif text-5xl md:text-7xl font-bold mb-5">
+            {name}
           </h1>
 
-          <p className="text-luxury-600 text-lg leading-relaxed max-w-3xl mx-auto">
-            Every neighborhood has its own character and real estate
-            opportunities. Explore some of Miami's distinctive
-            communities and discover how Jose Anzola of Compass
-            can help you navigate buying or selling a home.
+          <p className="text-lg md:text-xl text-white/90 max-w-2xl leading-relaxed">
+            {c.hero}
           </p>
         </div>
       </section>
 
-      {/* Clickable neighborhood photos */}
-      <section className="ivory-bg py-16 md:py-24 px-6">
-        <div className="max-w-6xl mx-auto">
-          <div className="grid md:grid-cols-2 gap-8">
-            {neighborhoods.map((neighborhood) => (
-              <Link
-                key={neighborhood.name}
-                to={neighborhood.link}
-                className="group block bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300"
-              >
-                <div className="relative aspect-[4/3] overflow-hidden bg-luxury-100">
-                  <img
-                    src={neighborhood.image}
-                    alt={`${neighborhood.name} neighborhood in the Miami area`}
-                    loading="lazy"
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent" />
-
-                  <div className="absolute bottom-6 left-6 right-6 text-white">
-                    <p className="text-xs uppercase tracking-[0.2em] mb-2 text-white/80">
-                      {neighborhood.location}
-                    </p>
-                    <h2 className="font-serif text-3xl md:text-4xl font-bold">
-                      {neighborhood.name}
-                    </h2>
-                  </div>
-                </div>
-
-                <div className="p-6 md:p-8">
-                  <p className="text-luxury-600 leading-relaxed mb-5">
-                    {neighborhood.description}
-                  </p>
-
-                  <div className="flex items-center gap-2 text-gold-600 font-semibold text-sm">
-                    Explore Neighborhood
-                    <ArrowRightIcon className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                  </div>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      
-      {/* Neighborhood Directory */}
-      <section className="py-16 md:py-20 px-6 bg-white">
-        <div className="max-w-6xl mx-auto">
-          <h2 className="font-serif text-3xl md:text-4xl font-bold mb-5 text-center">
-            Explore Real Estate in Miami Neighborhoods
-          </h2>
-
-          <p className="text-luxury-600 text-lg text-center max-w-3xl mx-auto mb-10">
-            Discover local real estate opportunities and information
-            about buying or selling a home in these Miami-area communities.
-          </p>
-
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-            {neighborhoods.map((neighborhood) => (
-              <Link
-                key={neighborhood.name}
-                to={neighborhood.link}
-                className="text-gold-600 font-semibold hover:underline py-2"
-              >
-                {neighborhood.name} Real Estate →
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-
-      {/* Seller CTA */}
+      {/* Introduction */}
       <section className="py-20 md:py-24 px-6">
-        <div className="max-w-4xl mx-auto text-center">
-          <div className="gold-divider mx-auto mb-6" />
+        <div className="max-w-4xl mx-auto">
+          <p className="text-gold-600 uppercase tracking-[0.2em] text-xs font-semibold mb-4">
+            {t.discover}
+          </p>
 
-          <h2 className="font-serif text-3xl md:text-5xl font-bold mb-6">
-            Thinking About Selling Your Home in Miami?
+          <h2 className="font-serif text-3xl md:text-5xl font-bold mb-8">
+            {t.welcome(name)}
           </h2>
 
-          <p className="text-luxury-600 text-lg leading-relaxed mb-6">
-            Selling a home in Miami-Dade requires more than simply
-            putting a property on the market. From Coral Gables
-            and Doral to Miami Shores, Shenandoah, and South Miami,
-            each neighborhood has its own market conditions,
-            buyer expectations, and opportunities.
-          </p>
+          <div className="gold-divider mb-8" />
 
           <p className="text-luxury-600 text-lg leading-relaxed mb-6">
-            Jose Anzola, a real estate agent with Compass,
-            helps homeowners explore their property's potential
-            market value, understand local competition, and
-            develop a personalized selling strategy.
+            {c.intro[0]}
           </p>
 
-          <p className="text-luxury-600 text-lg leading-relaxed mb-10">
-            Whether you're preparing to sell a luxury home,
-            considering relocating, or simply wondering
-            what your property could be worth in today's
-            Miami real estate market, start with a
-            personalized home valuation.
+          <p className="text-luxury-600 text-lg leading-relaxed">
+            {c.intro[1]}
           </p>
+        </div>
+      </section>
 
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+      {/* Highlights */}
+      <section className="ivory-bg py-20 md:py-24 px-6">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-14">
+            <p className="text-gold-600 uppercase tracking-[0.2em] text-xs font-semibold mb-4">
+              {t.highlightsEyebrow}
+            </p>
+
+            <h2 className="font-serif text-3xl md:text-5xl font-bold">
+              {t.highlightsTitle(name)}
+            </h2>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-6">
+            {c.highlights.map((h, i) => (
+              <div key={h.title} className="bg-white rounded-2xl p-8">
+                <div className="text-gold-600 text-3xl mb-5">{`0${i + 1}`}</div>
+
+                <h3 className="font-serif text-2xl font-bold mb-4">
+                  {h.title}
+                </h3>
+
+                <p className="text-luxury-600 leading-relaxed">
+                  {h.body}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Buyers and Sellers */}
+      <section className="py-20 md:py-24 px-6">
+        <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-12">
+          <div>
+            <p className="text-gold-600 uppercase tracking-[0.2em] text-xs font-semibold mb-4">
+              {t.forHomeowners}
+            </p>
+
+            <h2 className="font-serif text-3xl md:text-4xl font-bold mb-6">
+              {t.sellTitle(name)}
+            </h2>
+
+            <p className="text-luxury-600 leading-relaxed mb-6">
+              {c.sell[0]}
+            </p>
+
+            <p className="text-luxury-600 leading-relaxed mb-8">
+              {c.sell[1]}
+            </p>
+
             <Link
               to="/seller-valuation"
-              className="btn-gold px-8 py-4 rounded-lg text-base"
+              className="btn-gold inline-flex items-center gap-2 px-7 py-4 rounded-lg"
             >
-              Find Out What My Home Is Worth
-              <ArrowRightIcon className="w-4 h-4 ml-2" />
-            </Link>
-
-            <Link
-              to="/contact"
-              className="btn-gold-outline px-8 py-4 rounded-lg text-base"
-            >
-              Speak With Jose About Selling
+              {t.valuation}
+              <ArrowRightIcon className="w-4 h-4" />
             </Link>
           </div>
+
+          <div>
+            <p className="text-gold-600 uppercase tracking-[0.2em] text-xs font-semibold mb-4">
+              {t.forBuyers}
+            </p>
+
+            <h2 className="font-serif text-3xl md:text-4xl font-bold mb-6">
+              {t.buyTitle(name)}
+            </h2>
+
+            <p className="text-luxury-600 leading-relaxed mb-6">
+              {c.buy[0]}
+            </p>
+
+            <p className="text-luxury-600 leading-relaxed mb-8">
+              {c.buy[1]}
+            </p>
+
+            <Link
+              to={contactLink}
+              className="btn-gold-outline inline-flex items-center gap-2 px-7 py-4 rounded-lg"
+            >
+              {t.ask(name)}
+              <ArrowRightIcon className="w-4 h-4" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Closing CTA */}
+      <section className="bg-luxury-950 text-white py-20 md:py-24 px-6">
+        <div className="max-w-3xl mx-auto text-center">
+          <p className="text-gold-600 uppercase tracking-[0.2em] text-xs font-semibold mb-4">
+            {t.connect}
+          </p>
+
+          <h2 className="font-serif text-3xl md:text-5xl font-bold mb-6">
+            {t.closingTitle(name)}
+          </h2>
+
+          <p className="text-white/75 text-lg leading-relaxed mb-9">
+            {t.closingBody(name)}
+          </p>
+
+          <Link
+            to={contactLink}
+            className="btn-gold inline-flex items-center gap-2 px-8 py-4 rounded-lg"
+          >
+            {t.contact}
+            <ArrowRightIcon className="w-4 h-4" />
+          </Link>
         </div>
       </section>
     </div>
