@@ -3,182 +3,194 @@ import { createFileRoute, Link } from '@tanstack/react-router'
 import { ArrowRightIcon } from '../components/Icons'
 
 export const Route = createFileRoute('/es/neighborhoods/broward')({
+  component: BrowardNeighborhoods,
   head: () => ({
     meta: [
       {
-        title: 'Vecindarios de Broward County, Florida | Jose Anzola',
+        title: 'Vecindarios y Bienes Raíces en Broward County | Jose Anzola, Compass',
       },
       {
         name: 'description',
         content:
-          'Explore vecindarios y propiedades en Broward County, Florida. Conozca Coral Ridge, Hollywood, Hallandale Beach, Davie y otras comunidades con Jose Anzola de Compass.',
+          'Explore vecindarios de Broward County y descubra Coral Ridge, Hollywood, Hallandale Beach, Pembroke Pines, Coral Springs, Pompano Beach y Davie con Jose Anzola de Compass.',
       },
       {
         property: 'og:title',
-        content: 'Explore los Vecindarios de Broward County | Jose Anzola',
+        content: 'Vecindarios de Broward County | Jose Anzola',
       },
       {
         property: 'og:description',
         content:
-          'Descubra comunidades residenciales y oportunidades inmobiliarias en Broward County, Florida.',
+          'Descubra siete comunidades de Broward County y explore oportunidades inmobiliarias con Jose Anzola de Compass.',
       },
-      { property: 'og:type', content: 'website' },
     ],
   }),
-  component: BrowardNeighborhoodsPage,
 })
 
 const neighborhoods = [
   {
     name: 'Coral Ridge',
     location: 'Fort Lauderdale, Florida',
-    image: '/images/neighborhoods/coral-ridge.jpg',
     description:
-      'Explore un vecindario residencial de Fort Lauderdale conocido por sus calles arboladas, viviendas variadas y cercanía a la costa.',
+      'Descubra una comunidad residencial establecida, conocida por sus casas frente al agua, calles arboladas y fácil acceso a las playas, tiendas y restaurantes de Fort Lauderdale.',
+    image: '/images/neighborhoods/coral-ridge.jpg',
     link: '/es/neighborhoods/coral-ridge',
   },
   {
     name: 'Hollywood',
     location: 'Hollywood, Florida',
-    image: '/images/neighborhoods/hollywood.jpg',
     description:
-      'Descubra una ciudad con comunidades residenciales, opciones de vivienda cerca de la playa y una variedad de comercios y restaurantes.',
+      'Explore una comunidad costera diversa con hermosos vecindarios residenciales, propiedades frente al agua, el famoso Hollywood Beach Broadwalk y un estilo de vida dinámico.',
+    image: '/images/neighborhoods/hollywood.jpg',
     link: '/es/neighborhoods/hollywood',
   },
   {
     name: 'Hallandale Beach',
     location: 'Hallandale Beach, Florida',
-    image: '/images/neighborhoods/hallandale-beach.jpg',
     description:
-      'Conozca una comunidad costera con condominios, casas y propiedades ubicadas cerca de playas, comercios y servicios locales.',
+      'Disfrute de un estilo de vida costero con condominios frente al agua, comunidades residenciales, playas cercanas, tiendas, restaurantes y fácil acceso al sur de Florida.',
+    image: '/images/neighborhoods/hallandale-beach.jpg',
     link: '/es/neighborhoods/hallandale-beach',
   },
   {
     name: 'Pembroke Pines',
     location: 'Pembroke Pines, Florida',
-    image: '/images/neighborhoods/pembroke-pines.jpg',
     description:
-      'Explore una ciudad residencial con diferentes vecindarios, comunidades planificadas y opciones para distintos estilos de vida.',
+      'Explore comunidades residenciales establecidas, casas unifamiliares, parques, tiendas y una variedad de vecindarios que ofrecen un estilo de vida suburbano en el sur de Florida.',
+    image: '/images/neighborhoods/pembroke-pines.jpg',
     link: '/es/neighborhoods/pembroke-pines',
   },
   {
     name: 'Coral Springs',
     location: 'Coral Springs, Florida',
-    image: '/images/neighborhoods/coral-springs.jpg',
     description:
-      'Descubra vecindarios establecidos, parques, espacios verdes y una variedad de casas, townhomes y condominios.',
+      'Descubra una ciudad residencial establecida con hermosas casas, calles ajardinadas, parques, espacios recreativos y un ambiente comunitario acogedor.',
+    image: '/images/neighborhoods/coral-springs.jpg',
     link: '/es/neighborhoods/coral-springs',
   },
   {
     name: 'Pompano Beach',
     location: 'Pompano Beach, Florida',
-    image: '/images/neighborhoods/pompano-beach.jpg',
     description:
-      'Conozca una ciudad costera con playas, vías navegables y propiedades que incluyen condominios y viviendas frente al agua.',
+      'Disfrute de la vida costera, residencias frente al agua, oportunidades para navegar, hermosas playas y una creciente oferta de restaurantes y entretenimiento.',
+    image: '/images/neighborhoods/pompano-beach.jpg',
     link: '/es/neighborhoods/pompano-beach',
   },
   {
     name: 'Davie',
     location: 'Davie, Florida',
-    image: '/images/neighborhoods/davie.jpg',
     description:
-      'Explore una comunidad con espacios verdes, tradición ecuestre, terrenos amplios y diferentes opciones residenciales.',
+      'Conozca una comunidad distintiva del sur de Florida con propiedades espaciosas, tradición ecuestre, áreas verdes y una combinación de características suburbanas y rurales.',
+    image: '/images/neighborhoods/davie.jpg',
     link: '/es/neighborhoods/davie',
   },
 ]
 
-function BrowardNeighborhoodsPage() {
+function BrowardNeighborhoods() {
   return (
-    <main className="bg-white text-luxury-950">
-      <section className="relative">
-        <div className="relative h-[380px] overflow-hidden md:h-[480px]">
-          <img
-            src="/images/neighborhoods/broward.jpg"
-            alt="Vista de una comunidad residencial en Broward County, Florida"
-            className="h-full w-full object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/40 to-black/10" />
+    <div className="bg-white text-luxury-950">
+      {/* Introducción */}
+      <section className="px-6 py-20 md:py-24">
+        <div className="mx-auto max-w-5xl text-center">
+          <div className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-gold-600">
+            Explore el Sur de Florida
+          </div>
 
-          <div className="absolute inset-0 flex items-center px-6">
-            <div className="mx-auto w-full max-w-6xl">
-              <p className="mb-5 text-xs font-semibold uppercase tracking-[0.3em] text-gold-300">
-                Explore el Sur de Florida
-              </p>
+          <div className="gold-divider mx-auto mb-6" />
 
-              <h1 className="max-w-3xl font-serif text-4xl leading-tight text-white md:text-6xl">
-                Vecindarios de Broward County
-              </h1>
+          <h1 className="mb-6 font-serif text-4xl font-bold md:text-6xl">
+            Explore Broward County
+            <span className="mt-2 block text-gradient-gold">
+              Vecindarios
+            </span>
+          </h1>
 
-              <p className="mt-6 max-w-2xl text-base leading-8 text-white/85 md:text-lg">
-                Descubra las comunidades de Broward County y explore
-                diferentes estilos de vida, vecindarios y oportunidades
-                inmobiliarias.
-              </p>
+          <p className="mx-auto max-w-3xl text-lg leading-relaxed text-luxury-600">
+            Desde casas frente al agua y comunidades costeras hasta
+            vecindarios residenciales establecidos y propiedades
+            suburbanas espaciosas, Broward County ofrece una variedad
+            de estilos de vida y oportunidades inmobiliarias.
+            Descubra las comunidades que hacen de Broward un
+            maravilloso lugar para vivir.
+          </p>
+        </div>
+      </section>
 
-              <Link
-                to="/es/contact"
-                className="mt-8 inline-flex items-center gap-3 border border-gold-400 bg-gold-600 px-7 py-4 text-xs font-semibold uppercase tracking-[0.18em] text-white transition-colors hover:bg-gold-700"
-              >
-                Contactar a Jose
-                <ArrowRightIcon />
-              </Link>
+      {/* Selector de condado */}
+      <section className="px-6 pb-12">
+        <div className="mx-auto max-w-3xl">
+          <p className="mb-5 text-center text-xs font-semibold uppercase tracking-[0.2em] text-luxury-500">
+            Explore Vecindarios por Condado
+          </p>
+
+          <div className="mx-auto grid max-w-xl grid-cols-2 gap-3">
+            <Link
+              to="/es/neighborhoods/miami-dade"
+              className="rounded-lg border border-gold-600 bg-white px-3 py-4 text-center font-semibold text-gold-600 transition-colors hover:bg-gold-50"
+            >
+              Miami-Dade County
+              <ArrowRightIcon className="ml-2 inline h-4 w-4" />
+            </Link>
+
+            <div className="rounded-lg bg-gold-600 px-3 py-4 text-center font-semibold text-white shadow-md">
+              Broward County
             </div>
           </div>
         </div>
       </section>
 
-      <section className="px-6 py-16 md:py-20">
+      {/* Tarjetas de vecindarios */}
+      <section className="ivory-bg px-6 py-16 md:py-24">
         <div className="mx-auto max-w-6xl">
-          <div className="mx-auto mb-12 max-w-3xl text-center">
-            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.25em] text-gold-700">
-              Encuentre su Comunidad
-            </p>
-
-            <h2 className="font-serif text-3xl leading-tight md:text-4xl">
-              Explore las Ciudades y Vecindarios de Broward
+          <div className="mb-12 text-center">
+            <h2 className="mb-5 font-serif text-3xl font-bold md:text-4xl">
+              Descubra las Comunidades de Broward
             </h2>
 
-            <p className="mt-6 text-sm leading-8 text-gray-600 md:text-base">
-              Broward County ofrece una amplia variedad de comunidades,
-              desde vecindarios residenciales establecidos hasta zonas
-              costeras cerca del océano Atlántico. Explore cada ciudad
-              para conocer sus características, tipos de propiedades
-              y opciones inmobiliarias.
+            <p className="mx-auto max-w-2xl text-lg leading-relaxed text-luxury-600">
+              Explore siete comunidades distintivas de Broward County,
+              cada una con su propio carácter residencial, estilo de vida
+              y oportunidades inmobiliarias.
             </p>
           </div>
 
-          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-8 md:grid-cols-2">
             {neighborhoods.map((neighborhood) => (
               <Link
                 key={neighborhood.name}
                 to={neighborhood.link as any}
-                className="group block overflow-hidden border border-gray-100 bg-white transition-shadow hover:shadow-lg"
+                className="group block overflow-hidden rounded-2xl bg-white shadow-sm transition-all duration-300 hover:shadow-xl"
               >
-                <div className="relative h-64 overflow-hidden">
+                <div className="relative aspect-[4/3] overflow-hidden bg-luxury-100">
                   <img
                     src={neighborhood.image}
-                    alt={`Vecindario de ${neighborhood.name}, Florida`}
+                    alt={`${neighborhood.name}, vecindario en Broward County, Florida`}
+                    loading="lazy"
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
+
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent" />
+
+                  <div className="absolute bottom-6 left-6 right-6 text-white">
+                    <p className="mb-2 text-xs uppercase tracking-[0.2em] text-white/80">
+                      {neighborhood.location}
+                    </p>
+
+                    <h3 className="font-serif text-3xl font-bold md:text-4xl">
+                      {neighborhood.name}
+                    </h3>
+                  </div>
                 </div>
 
-                <div className="p-7">
-                  <p className="mb-3 text-xs font-semibold uppercase tracking-[0.15em] text-gold-700">
-                    {neighborhood.location}
-                  </p>
-
-                  <h3 className="font-serif text-2xl">
-                    {neighborhood.name}
-                  </h3>
-
-                  <p className="mt-4 text-sm leading-7 text-gray-600">
+                <div className="p-6 md:p-8">
+                  <p className="mb-5 leading-relaxed text-luxury-600">
                     {neighborhood.description}
                   </p>
 
-                  <span className="mt-6 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.15em] text-gold-700">
+                  <div className="flex items-center gap-2 text-sm font-semibold text-gold-600">
                     Explorar Vecindario
-                    <ArrowRightIcon />
-                  </span>
+                    <ArrowRightIcon className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                  </div>
                 </div>
               </Link>
             ))}
@@ -186,59 +198,74 @@ function BrowardNeighborhoodsPage() {
         </div>
       </section>
 
-      <section className="bg-ivory-50 px-6 py-16 md:py-20">
-        <div className="mx-auto max-w-4xl text-center">
-          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.25em] text-gold-700">
-            Asesoría Inmobiliaria
-          </p>
-
-          <h2 className="font-serif text-3xl leading-tight md:text-4xl">
-            ¿Está Buscando Comprar o Vender en Broward County?
+      {/* Directorio inmobiliario */}
+      <section className="bg-white px-6 py-16 md:py-20">
+        <div className="mx-auto max-w-6xl">
+          <h2 className="mb-5 text-center font-serif text-3xl font-bold md:text-4xl">
+            Directorio Inmobiliario de Broward County
           </h2>
 
-          <p className="mt-6 text-sm leading-8 text-gray-600 md:text-base">
-            Cada comunidad tiene características y oportunidades
-            diferentes. Si está considerando comprar o vender una
-            propiedad en Broward County, Jose Anzola puede ayudarle
-            a conocer sus opciones y planificar su próximo paso.
+          <p className="mx-auto mb-10 max-w-3xl text-center text-lg text-luxury-600">
+            Conozca más sobre los mercados inmobiliarios locales
+            y las oportunidades para comprar o vender una propiedad
+            en estas comunidades de Broward County.
           </p>
 
-          <div className="mt-8 flex flex-col justify-center gap-4 sm:flex-row">
-            <Link
-              to="/es/buy"
-              className="inline-flex items-center justify-center gap-2 bg-gold-600 px-8 py-4 text-xs font-semibold uppercase tracking-[0.18em] text-white transition-colors hover:bg-gold-700"
-            >
-              Comprar una Propiedad
-              <ArrowRightIcon />
-            </Link>
-
-            <Link
-              to="/es/sell"
-              className="inline-flex items-center justify-center border border-luxury-950 px-8 py-4 text-xs font-semibold uppercase tracking-[0.18em] text-luxury-950 transition-colors hover:bg-luxury-950 hover:text-white"
-            >
-              Vender mi Propiedad
-            </Link>
-
-            <Link
-              to="/es/contact"
-              className="inline-flex items-center justify-center border border-gray-300 px-8 py-4 text-xs font-semibold uppercase tracking-[0.18em] text-luxury-950 transition-colors hover:border-gold-600 hover:text-gold-700"
-            >
-              Contactar a Jose
-            </Link>
+          <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
+            {neighborhoods.map((neighborhood) => (
+              <Link
+                key={neighborhood.name}
+                to={neighborhood.link as any}
+                className="py-2 font-semibold text-gold-600 hover:underline"
+              >
+                Bienes Raíces en {neighborhood.name} →
+              </Link>
+            ))}
           </div>
         </div>
       </section>
 
-      <section className="border-t border-gray-200 px-6 py-8">
-        <div className="mx-auto max-w-6xl">
-          <Link
-            to="/es/neighborhoods"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-gold-700 hover:text-gold-800"
-          >
-            ← Volver a Todos los Vecindarios
-          </Link>
+      {/* Llamada a la acción para vendedores */}
+      <section className="px-6 py-20 md:py-24">
+        <div className="mx-auto max-w-4xl text-center">
+          <div className="gold-divider mx-auto mb-6" />
+
+          <h2 className="mb-6 font-serif text-3xl font-bold md:text-5xl">
+            ¿Está Pensando en Vender su Propiedad en Broward County?
+          </h2>
+
+          <p className="mb-6 text-lg leading-relaxed text-luxury-600">
+            Cada comunidad de Broward tiene sus propias características
+            inmobiliarias, expectativas de los compradores y oportunidades
+            de mercado. Comprender el mercado local es una parte importante
+            de preparar su propiedad para la venta.
+          </p>
+
+          <p className="mb-10 text-lg leading-relaxed text-luxury-600">
+            Jose Anzola de Compass ayuda a los propietarios a evaluar
+            el posible valor de mercado de sus propiedades, comprender
+            la competencia local y desarrollar una estrategia de venta
+            personalizada.
+          </p>
+
+          <div className="flex flex-col justify-center gap-4 sm:flex-row">
+            <Link
+              to="/es/contact"
+              className="btn-gold rounded-lg px-8 py-4 text-base"
+            >
+              Conozca el Valor de su Propiedad
+              <ArrowRightIcon className="ml-2 h-4 w-4" />
+            </Link>
+
+            <Link
+              to="/es/contact"
+              className="btn-gold-outline rounded-lg px-8 py-4 text-base"
+            >
+              Hable con Jose sobre Vender
+            </Link>
+          </div>
         </div>
       </section>
-    </main>
+    </div>
   )
 }
