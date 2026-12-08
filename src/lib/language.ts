@@ -9,7 +9,7 @@
   The header, footer, banner and Spanish Home page all read this list,
   so a menu or button only points to a Spanish page once it exists.
 */
-export const SPANISH_PAGES = ['/', '/sell', '/contact', '/about', '/buy', '/neighborhoods', '/aventura', '/buena-vista', '/coral-gables', '/doral', '/edgewater']
+export const SPANISH_PAGES = ['/', '/sell', '/contact', '/about', '/buy', '/neighborhoods', '/aventura', '/buena-vista', '/coral-gables', '/doral', '/edgewater', '/miami-shores', '/miami-springs', '/shenandoah', '/silver-bluff', '/south-miami', '/the-roads']
 
 export type Lang = 'en' | 'es'
 
