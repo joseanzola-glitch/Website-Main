@@ -146,9 +146,6 @@ function NeighborhoodsEs() {
             descubra cómo Jose Anzola de Compass puede ayudarle a comprar o vender
             una casa.
           </p>
-          <p className="text-luxury-400 text-sm italic mt-4">
-            Nota: algunas páginas de vecindarios están disponibles, por ahora, solo en inglés.
-          </p>
         </div>
       </section>
 
