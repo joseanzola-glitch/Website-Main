@@ -16,6 +16,15 @@ export const Route = createFileRoute('/articles/')({
 // ---- YOUR ARTICLES LIST (add new articles here later) ----
 const articles = [
   {
+    link: '/articles/selling-miami-home-to-international-buyers',
+    photo: '/articlephoto6.jpg',
+    photoAlt: 'Miami skyline and waterfront homes at sunset',
+    label: 'Seller Guide',
+    title: 'Selling Your Miami Home to International Buyers: What to Know',
+    preview:
+      'Who international buyers are, how cash and financing work, what paperwork to expect, and how your listing reaches buyers abroad.',
+  },
+  {
   link: '/articles/selling-a-condo-in-miami',
   photo: '/articlephoto5.jpg',
   photoAlt: 'Bright modern Miami waterfront condo with HOA documents prepared for a property sale',
