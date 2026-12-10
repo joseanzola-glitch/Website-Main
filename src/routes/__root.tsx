@@ -1,9 +1,10 @@
 import { useEffect } from 'react'
-import { HeadContent, Outlet, Scripts, createRootRoute } from '@tanstack/react-router'
+import { HeadContent, Outlet, Scripts, createRootRoute, useLocation } from '@tanstack/react-router'
 import { Header } from '../components/Header'
 import { Footer } from '../components/Footer'
 import { ChatWidget } from '../components/ChatWidget'
 import { MobileActionBar } from '../components/MobileActionBar'
+import { getLanguageInfo, SPANISH_PAGES } from '../lib/language'
 
 import '../styles.css'
 
@@ -12,6 +13,9 @@ declare global {
     gtag?: (...args: any[]) => void
   }
 }
+
+// The main address of the website (no slash at the end)
+const SITE_URL = 'https://joseguillermoanzola.com'
 
 export const Route = createRootRoute({
   head: () => ({
@@ -40,6 +44,51 @@ export const Route = createRootRoute({
   shellComponent: RootDocument,
 })
 
+/*
+  LANGUAGE TAGS
+  This small piece does two things on every page:
+  1. Sets the page language (en or es) so browsers and screen readers know it.
+  2. On pages that exist in both languages, adds the "alternate language" tags
+     that tell Google which page is the English one and which is the Spanish one.
+  Which pages exist in Spanish is set in src/lib/language.ts
+*/
+function LanguageTags() {
+  const { pathname } = useLocation()
+
+  useEffect(() => {
+    const { lang, englishPath } = getLanguageInfo(pathname)
+
+    // 1) Page language
+    document.documentElement.lang = lang
+
+    // 2) Remove the tags left over from the previous page
+    document.head
+      .querySelectorAll('link[data-language-link]')
+      .forEach((el) => el.remove())
+
+    // 3) Only add tags when this page exists in both languages
+    if (!SPANISH_PAGES.includes(englishPath)) return
+
+    const englishUrl = SITE_URL + englishPath
+    const spanishUrl = SITE_URL + (englishPath === '/' ? '/es' : '/es' + englishPath)
+
+    const addTag = (hreflang: string, href: string) => {
+      const link = document.createElement('link')
+      link.rel = 'alternate'
+      link.hreflang = hreflang
+      link.href = href
+      link.setAttribute('data-language-link', 'true')
+      document.head.appendChild(link)
+    }
+
+    addTag('en', englishUrl)
+    addTag('es', spanishUrl)
+    addTag('x-default', englishUrl)
+  }, [pathname])
+
+  return null
+}
+
 function RootComponent() {
   // GA4: track phone and email link clicks site-wide
   useEffect(() => {
@@ -56,6 +105,7 @@ function RootComponent() {
 
   return (
     <>
+      <LanguageTags />
       <Header />
       <main>
         <Outlet />
