@@ -56,7 +56,7 @@ const neighborhoods = [
     name: 'Pembroke Pines',
     location: 'Pembroke Pines, Florida',
     description:
-      'Explore comunidades residenciales establecidas, casas unifamiliares, parques, tiendas y una variedad de vecindarios que ofrecen un estilo de vida suburbano en el sur de Florida.',
+      'Explora comunidades residenciales establecidas, casas unifamiliares, parques, tiendas y una variedad de vecindarios que ofrecen un estilo de vida suburbano en el sur de Florida.',
     image: '/images/neighborhoods/pembroke-pines.jpg',
     link: '/es/neighborhoods/pembroke-pines',
   },
