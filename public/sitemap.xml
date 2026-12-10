@@ -1,30 +1,312 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+
+  <!-- Pages that exist in English and Spanish list both versions, each with
+       links to the other language. English-only pages are listed once. -->
 
   <!-- Main Website Pages -->
-  <url><loc>https://joseguillermoanzola.com/</loc></url>
-  <url><loc>https://joseguillermoanzola.com/sell</loc></url>
+  <url>
+    <loc>https://joseguillermoanzola.com/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://joseguillermoanzola.com/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://joseguillermoanzola.com/es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://joseguillermoanzola.com/"/>
+  </url>
+  <url>
+    <loc>https://joseguillermoanzola.com/es</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://joseguillermoanzola.com/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://joseguillermoanzola.com/es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://joseguillermoanzola.com/"/>
+  </url>
+  <url>
+    <loc>https://joseguillermoanzola.com/sell</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://joseguillermoanzola.com/sell"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://joseguillermoanzola.com/es/sell"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://joseguillermoanzola.com/sell"/>
+  </url>
+  <url>
+    <loc>https://joseguillermoanzola.com/es/sell</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://joseguillermoanzola.com/sell"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://joseguillermoanzola.com/es/sell"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://joseguillermoanzola.com/sell"/>
+  </url>
   <url><loc>https://joseguillermoanzola.com/seller-valuation</loc></url>
-  <url><loc>https://joseguillermoanzola.com/buy</loc></url>
+  <url>
+    <loc>https://joseguillermoanzola.com/buy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://joseguillermoanzola.com/buy"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://joseguillermoanzola.com/es/buy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://joseguillermoanzola.com/buy"/>
+  </url>
+  <url>
+    <loc>https://joseguillermoanzola.com/es/buy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://joseguillermoanzola.com/buy"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://joseguillermoanzola.com/es/buy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://joseguillermoanzola.com/buy"/>
+  </url>
   <url><loc>https://joseguillermoanzola.com/listings</loc></url>
-  <url><loc>https://joseguillermoanzola.com/about</loc></url>
+  <url>
+    <loc>https://joseguillermoanzola.com/about</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://joseguillermoanzola.com/about"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://joseguillermoanzola.com/es/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://joseguillermoanzola.com/about"/>
+  </url>
+  <url>
+    <loc>https://joseguillermoanzola.com/es/about</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://joseguillermoanzola.com/about"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://joseguillermoanzola.com/es/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://joseguillermoanzola.com/about"/>
+  </url>
   <url><loc>https://joseguillermoanzola.com/testimonials</loc></url>
-  <url><loc>https://joseguillermoanzola.com/contact</loc></url>
+  <url>
+    <loc>https://joseguillermoanzola.com/contact</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://joseguillermoanzola.com/contact"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://joseguillermoanzola.com/es/contact"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://joseguillermoanzola.com/contact"/>
+  </url>
+  <url>
+    <loc>https://joseguillermoanzola.com/es/contact</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://joseguillermoanzola.com/contact"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://joseguillermoanzola.com/es/contact"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://joseguillermoanzola.com/contact"/>
+  </url>
 
   <!-- Main Neighborhoods Page -->
-  <url><loc>https://joseguillermoanzola.com/neighborhoods</loc></url>
+  <url>
+    <loc>https://joseguillermoanzola.com/neighborhoods</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://joseguillermoanzola.com/neighborhoods"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://joseguillermoanzola.com/es/neighborhoods"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://joseguillermoanzola.com/neighborhoods"/>
+  </url>
+  <url>
+    <loc>https://joseguillermoanzola.com/es/neighborhoods</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://joseguillermoanzola.com/neighborhoods"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://joseguillermoanzola.com/es/neighborhoods"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://joseguillermoanzola.com/neighborhoods"/>
+  </url>
 
-  <!-- Neighborhood Detail Pages -->
-  <url><loc>https://joseguillermoanzola.com/shenandoah</loc></url>
-  <url><loc>https://joseguillermoanzola.com/the-roads</loc></url>
-  <url><loc>https://joseguillermoanzola.com/silver-bluff</loc></url>
-  <url><loc>https://joseguillermoanzola.com/coral-gables</loc></url>
-  <url><loc>https://joseguillermoanzola.com/doral</loc></url>
-  <url><loc>https://joseguillermoanzola.com/buena-vista</loc></url>
-  <url><loc>https://joseguillermoanzola.com/edgewater</loc></url>
-  <url><loc>https://joseguillermoanzola.com/miami-shores</loc></url>
-  <url><loc>https://joseguillermoanzola.com/aventura</loc></url>
-  <url><loc>https://joseguillermoanzola.com/south-miami</loc></url>
-  <url><loc>https://joseguillermoanzola.com/miami-springs</loc></url>
+  <!-- Miami-Dade Neighborhood Detail Pages -->
+  <url>
+    <loc>https://joseguillermoanzola.com/shenandoah</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://joseguillermoanzola.com/shenandoah"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://joseguillermoanzola.com/es/shenandoah"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://joseguillermoanzola.com/shenandoah"/>
+  </url>
+  <url>
+    <loc>https://joseguillermoanzola.com/es/shenandoah</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://joseguillermoanzola.com/shenandoah"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://joseguillermoanzola.com/es/shenandoah"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://joseguillermoanzola.com/shenandoah"/>
+  </url>
+  <url>
+    <loc>https://joseguillermoanzola.com/the-roads</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://joseguillermoanzola.com/the-roads"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://joseguillermoanzola.com/es/the-roads"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://joseguillermoanzola.com/the-roads"/>
+  </url>
+  <url>
+    <loc>https://joseguillermoanzola.com/es/the-roads</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://joseguillermoanzola.com/the-roads"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://joseguillermoanzola.com/es/the-roads"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://joseguillermoanzola.com/the-roads"/>
+  </url>
+  <url>
+    <loc>https://joseguillermoanzola.com/silver-bluff</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://joseguillermoanzola.com/silver-bluff"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://joseguillermoanzola.com/es/silver-bluff"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://joseguillermoanzola.com/silver-bluff"/>
+  </url>
+  <url>
+    <loc>https://joseguillermoanzola.com/es/silver-bluff</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://joseguillermoanzola.com/silver-bluff"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://joseguillermoanzola.com/es/silver-bluff"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://joseguillermoanzola.com/silver-bluff"/>
+  </url>
+  <url>
+    <loc>https://joseguillermoanzola.com/coral-gables</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://joseguillermoanzola.com/coral-gables"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://joseguillermoanzola.com/es/coral-gables"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://joseguillermoanzola.com/coral-gables"/>
+  </url>
+  <url>
+    <loc>https://joseguillermoanzola.com/es/coral-gables</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://joseguillermoanzola.com/coral-gables"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://joseguillermoanzola.com/es/coral-gables"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://joseguillermoanzola.com/coral-gables"/>
+  </url>
+  <url>
+    <loc>https://joseguillermoanzola.com/doral</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://joseguillermoanzola.com/doral"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://joseguillermoanzola.com/es/doral"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://joseguillermoanzola.com/doral"/>
+  </url>
+  <url>
+    <loc>https://joseguillermoanzola.com/es/doral</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://joseguillermoanzola.com/doral"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://joseguillermoanzola.com/es/doral"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://joseguillermoanzola.com/doral"/>
+  </url>
+  <url>
+    <loc>https://joseguillermoanzola.com/buena-vista</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://joseguillermoanzola.com/buena-vista"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://joseguillermoanzola.com/es/buena-vista"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://joseguillermoanzola.com/buena-vista"/>
+  </url>
+  <url>
+    <loc>https://joseguillermoanzola.com/es/buena-vista</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://joseguillermoanzola.com/buena-vista"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://joseguillermoanzola.com/es/buena-vista"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://joseguillermoanzola.com/buena-vista"/>
+  </url>
+  <url>
+    <loc>https://joseguillermoanzola.com/edgewater</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://joseguillermoanzola.com/edgewater"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://joseguillermoanzola.com/es/edgewater"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://joseguillermoanzola.com/edgewater"/>
+  </url>
+  <url>
+    <loc>https://joseguillermoanzola.com/es/edgewater</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://joseguillermoanzola.com/edgewater"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://joseguillermoanzola.com/es/edgewater"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://joseguillermoanzola.com/edgewater"/>
+  </url>
+  <url>
+    <loc>https://joseguillermoanzola.com/miami-shores</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://joseguillermoanzola.com/miami-shores"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://joseguillermoanzola.com/es/miami-shores"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://joseguillermoanzola.com/miami-shores"/>
+  </url>
+  <url>
+    <loc>https://joseguillermoanzola.com/es/miami-shores</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://joseguillermoanzola.com/miami-shores"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://joseguillermoanzola.com/es/miami-shores"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://joseguillermoanzola.com/miami-shores"/>
+  </url>
+  <url>
+    <loc>https://joseguillermoanzola.com/aventura</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://joseguillermoanzola.com/aventura"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://joseguillermoanzola.com/es/aventura"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://joseguillermoanzola.com/aventura"/>
+  </url>
+  <url>
+    <loc>https://joseguillermoanzola.com/es/aventura</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://joseguillermoanzola.com/aventura"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://joseguillermoanzola.com/es/aventura"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://joseguillermoanzola.com/aventura"/>
+  </url>
+  <url>
+    <loc>https://joseguillermoanzola.com/south-miami</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://joseguillermoanzola.com/south-miami"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://joseguillermoanzola.com/es/south-miami"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://joseguillermoanzola.com/south-miami"/>
+  </url>
+  <url>
+    <loc>https://joseguillermoanzola.com/es/south-miami</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://joseguillermoanzola.com/south-miami"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://joseguillermoanzola.com/es/south-miami"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://joseguillermoanzola.com/south-miami"/>
+  </url>
+  <url>
+    <loc>https://joseguillermoanzola.com/miami-springs</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://joseguillermoanzola.com/miami-springs"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://joseguillermoanzola.com/es/miami-springs"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://joseguillermoanzola.com/miami-springs"/>
+  </url>
+  <url>
+    <loc>https://joseguillermoanzola.com/es/miami-springs</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://joseguillermoanzola.com/miami-springs"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://joseguillermoanzola.com/es/miami-springs"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://joseguillermoanzola.com/miami-springs"/>
+  </url>
+
+  <!-- Broward Neighborhood Detail Pages -->
+  <url>
+    <loc>https://joseguillermoanzola.com/coral-ridge</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://joseguillermoanzola.com/coral-ridge"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://joseguillermoanzola.com/es/coral-ridge"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://joseguillermoanzola.com/coral-ridge"/>
+  </url>
+  <url>
+    <loc>https://joseguillermoanzola.com/es/coral-ridge</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://joseguillermoanzola.com/coral-ridge"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://joseguillermoanzola.com/es/coral-ridge"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://joseguillermoanzola.com/coral-ridge"/>
+  </url>
+  <url>
+    <loc>https://joseguillermoanzola.com/hollywood</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://joseguillermoanzola.com/hollywood"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://joseguillermoanzola.com/es/hollywood"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://joseguillermoanzola.com/hollywood"/>
+  </url>
+  <url>
+    <loc>https://joseguillermoanzola.com/es/hollywood</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://joseguillermoanzola.com/hollywood"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://joseguillermoanzola.com/es/hollywood"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://joseguillermoanzola.com/hollywood"/>
+  </url>
+  <url>
+    <loc>https://joseguillermoanzola.com/hallandale-beach</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://joseguillermoanzola.com/hallandale-beach"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://joseguillermoanzola.com/es/hallandale-beach"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://joseguillermoanzola.com/hallandale-beach"/>
+  </url>
+  <url>
+    <loc>https://joseguillermoanzola.com/es/hallandale-beach</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://joseguillermoanzola.com/hallandale-beach"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://joseguillermoanzola.com/es/hallandale-beach"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://joseguillermoanzola.com/hallandale-beach"/>
+  </url>
+  <url>
+    <loc>https://joseguillermoanzola.com/pembroke-pines</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://joseguillermoanzola.com/pembroke-pines"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://joseguillermoanzola.com/es/pembroke-pines"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://joseguillermoanzola.com/pembroke-pines"/>
+  </url>
+  <url>
+    <loc>https://joseguillermoanzola.com/es/pembroke-pines</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://joseguillermoanzola.com/pembroke-pines"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://joseguillermoanzola.com/es/pembroke-pines"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://joseguillermoanzola.com/pembroke-pines"/>
+  </url>
+  <url>
+    <loc>https://joseguillermoanzola.com/coral-springs</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://joseguillermoanzola.com/coral-springs"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://joseguillermoanzola.com/es/coral-springs"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://joseguillermoanzola.com/coral-springs"/>
+  </url>
+  <url>
+    <loc>https://joseguillermoanzola.com/es/coral-springs</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://joseguillermoanzola.com/coral-springs"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://joseguillermoanzola.com/es/coral-springs"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://joseguillermoanzola.com/coral-springs"/>
+  </url>
+  <url>
+    <loc>https://joseguillermoanzola.com/pompano-beach</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://joseguillermoanzola.com/pompano-beach"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://joseguillermoanzola.com/es/pompano-beach"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://joseguillermoanzola.com/pompano-beach"/>
+  </url>
+  <url>
+    <loc>https://joseguillermoanzola.com/es/pompano-beach</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://joseguillermoanzola.com/pompano-beach"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://joseguillermoanzola.com/es/pompano-beach"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://joseguillermoanzola.com/pompano-beach"/>
+  </url>
+  <url>
+    <loc>https://joseguillermoanzola.com/davie</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://joseguillermoanzola.com/davie"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://joseguillermoanzola.com/es/davie"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://joseguillermoanzola.com/davie"/>
+  </url>
+  <url>
+    <loc>https://joseguillermoanzola.com/es/davie</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://joseguillermoanzola.com/davie"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://joseguillermoanzola.com/es/davie"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://joseguillermoanzola.com/davie"/>
+  </url>
+
+  <!-- Articles (English only for now) -->
+  <url><loc>https://joseguillermoanzola.com/articles</loc></url>
+  <url><loc>https://joseguillermoanzola.com/articles/what-is-my-home-worth-in-miami-dade</loc></url>
+  <url><loc>https://joseguillermoanzola.com/articles/best-time-to-sell-a-home-in-south-florida</loc></url>
 
 </urlset>
