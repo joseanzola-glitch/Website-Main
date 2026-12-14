@@ -19,6 +19,7 @@ const TEXT = {
     articles: 'Articles',
     about: 'About Jose',
     testimonials: 'Testimonials',
+    contactJose: 'Contact Jose',
     contact: 'Contact',
     location: 'Miami & South Florida',
     consultation: 'Schedule a Consultation',
@@ -37,6 +38,7 @@ const TEXT = {
     articles: 'Artículos',
     about: 'Sobre Jose',
     testimonials: 'Testimonios',
+    contactJose: 'Contacte a Jose',
     contact: 'Contacto',
     location: 'Miami y el Sur de Florida',
     consultation: 'Agende una Consulta',
@@ -100,6 +102,7 @@ export function Footer() {
               <li><Link to={pageLink('/articles', lang)} className="hover:text-gold-600 transition">{t.articles}</Link></li>
               <li><Link to={pageLink('/about', lang)} className="hover:text-gold-600 transition">{t.about}</Link></li>
               <li><Link to={pageLink('/testimonials', lang)} className="hover:text-gold-600 transition">{t.testimonials}</Link></li>
+              <li><Link to={pageLink('/contact', lang)} className="hover:text-gold-600 transition">{t.contactJose}</Link></li>
             </ul>
           </div>
 
