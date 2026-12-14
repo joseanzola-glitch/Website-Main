@@ -43,7 +43,18 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://joseguillermoanzola.com/es/buy"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://joseguillermoanzola.com/buy"/>
   </url>
-  <url><loc>https://joseguillermoanzola.com/listings</loc></url>
+  <url>
+    <loc>https://joseguillermoanzola.com/listings</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://joseguillermoanzola.com/listings"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://joseguillermoanzola.com/es/listings"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://joseguillermoanzola.com/listings"/>
+  </url>
+  <url>
+    <loc>https://joseguillermoanzola.com/es/listings</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://joseguillermoanzola.com/listings"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://joseguillermoanzola.com/es/listings"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://joseguillermoanzola.com/listings"/>
+  </url>
   <url>
     <loc>https://joseguillermoanzola.com/about</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://joseguillermoanzola.com/about"/>
