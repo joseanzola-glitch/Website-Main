@@ -67,7 +67,18 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://joseguillermoanzola.com/es/about"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://joseguillermoanzola.com/about"/>
   </url>
-  <url><loc>https://joseguillermoanzola.com/testimonials</loc></url>
+  <url>
+    <loc>https://joseguillermoanzola.com/testimonials</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://joseguillermoanzola.com/testimonials"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://joseguillermoanzola.com/es/testimonials"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://joseguillermoanzola.com/testimonials"/>
+  </url>
+  <url>
+    <loc>https://joseguillermoanzola.com/es/testimonials</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://joseguillermoanzola.com/testimonials"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://joseguillermoanzola.com/es/testimonials"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://joseguillermoanzola.com/testimonials"/>
+  </url>
   <url>
     <loc>https://joseguillermoanzola.com/contact</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://joseguillermoanzola.com/contact"/>
