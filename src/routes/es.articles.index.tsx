@@ -1,29 +1,115 @@
 import { createFileRoute } from '@tanstack/react-router'
+import { pageLink, SPANISH_PAGES } from '../lib/language'
 
-export const Route = createFileRoute('/es/articles/should-you-list-your-home-over-the-holidays')({
+export const Route = createFileRoute('/es/articles/')({
   head: () => ({
     meta: [
-      { title: '¿Debe Poner Su Casa en Venta Durante las Fiestas? | Jose Anzola' },
+      { title: 'Artículos | Jose Anzola' },
       {
         name: 'description',
-        content: '¿Piensa vender su casa durante las fiestas? Conozca las ventajas y desventajas de publicar a finales de diciembre, cómo manejar las visitas, qué decoración ayuda y cómo fijar el precio.',
-      },
-    ],
-    links: [
-      {
-        rel: 'alternate',
-        hrefLang: 'en',
-        href: 'https://joseguillermoanzola.com/articles/should-you-list-your-home-over-the-holidays',
-      },
-      {
-        rel: 'alternate',
-        hrefLang: 'es',
-        href: 'https://joseguillermoanzola.com/es/articles/should-you-list-your-home-over-the-holidays',
+        content: 'Artículos y consejos inmobiliarios para vendedores de casas en Miami-Dade y el sur de Florida, de Jose Anzola en Compass.',
       },
     ],
   }),
-  component: ArticlePage,
+  component: ArticlesPageEs,
 })
+
+/*
+  YOUR ARTICLES LIST (Spanish)
+  Each article has its English text (title, preview) and its Spanish text (titleEs, previewEs).
+  - If the Spanish version of the article exists (it is listed in src/lib/language.ts),
+    the card shows the Spanish text and opens the Spanish article.
+  - If not, the card shows the English text, opens the English article,
+    and says "(en inglés)".
+  When you add a new article to the English list, add it here too.
+*/
+const articles = [
+  {
+    link: '/articles/should-you-list-your-home-over-the-holidays',
+    photo: '/articlephoto7.jpg',
+    photoAlt: 'Fachada acogedora de una casa con luces navideñas sencillas al anochecer',
+    label: 'Momento del Mercado',
+    title: 'Should You List Your Home Over the Holidays?',
+    preview:
+      'Fewer competing homes and serious buyers, but busier schedules too. See the pros and cons of listing in late December, plus decor, showing and pricing tips.',
+    titleEs: '¿Debe Poner Su Casa en Venta Durante las Fiestas?',
+    previewEs:
+      'Menos casas en competencia y compradores serios, pero también agendas más ocupadas. Conozca las ventajas y desventajas de publicar a finales de diciembre, además de consejos de decoración, visitas y precio.',
+  },
+  {
+    link: '/articles/selling-miami-home-to-international-buyers',
+    photo: '/articlephoto6.jpg',
+    photoAlt: 'Horizonte de Miami y casas frente al agua al atardecer',
+    label: 'Guía para Vendedores',
+    title: 'Selling Your Miami Home to International Buyers: What to Know',
+    preview:
+      'Who international buyers are, how cash and financing work, what paperwork to expect, and how your listing reaches buyers abroad.',
+    titleEs: 'Cómo Vender su Casa de Miami a Compradores Internacionales: Lo que Debe Saber',
+    previewEs:
+      'Quiénes son los compradores internacionales, cómo funcionan el pago en efectivo y el financiamiento, qué documentos esperar y cómo llega su listado a compradores en el extranjero.',
+  },
+  {
+    link: '/articles/selling-a-condo-in-miami',
+    photo: '/articlephoto5.jpg',
+    photoAlt: 'Condominio moderno y luminoso frente al agua en Miami con documentos de la asociación preparados para una venta',
+    label: 'Guía para Vendedores de Condominios en Miami',
+    title: 'Selling a Condo in Miami: HOA Documents, Reserves and What Buyers Ask For',
+    preview:
+      'Selling a condo in Miami? Learn which HOA documents to prepare, how reserves and special assessments affect buyers, and what building rules can mean for your sale.',
+    titleEs: 'Vender un Condominio en Miami: Documentos de la Asociación, Reservas y lo que Piden los Compradores',
+    previewEs:
+      '¿Vende un condominio en Miami? Conozca qué documentos de la asociación preparar, cómo afectan a los compradores las reservas y las cuotas especiales, y qué pueden significar para su venta las reglas del edificio.',
+  },
+  {
+    link: '/articles/getting-your-miami-home-ready-to-sell-before-the-holidays',
+    photo: '/articlephoto4.jpg',
+    photoAlt: 'Sala luminosa y ordenada lista para la venta de una casa en Miami',
+    label: 'Lista de Verificación para Vendedores',
+    title: 'Getting Your Miami Home Ready to Sell Before the Holidays: A 10-Step Checklist',
+    preview:
+      'From decluttering and curb appeal to photos, paperwork and pricing, here is a simple 10-step checklist to get your Miami home ready to sell.',
+    titleEs: 'Cómo Preparar su Casa de Miami para Vender Antes de las Fiestas: Lista de 10 Pasos',
+    previewEs:
+      'Desde despejar y mejorar la fachada hasta las fotos, los documentos y el precio, esta es una lista sencilla de 10 pasos para preparar su casa de Miami para la venta.',
+  },
+  {
+    link: '/articles/living-in-miami-shores-neighborhood-guide',
+    photo: '/living-in-miami-shores-guide.jpg',
+    photoAlt: 'Calle arbolada en Miami Shores, Florida',
+    label: 'Guía del Vecindario',
+    title: 'Living in Miami Shores: A Neighborhood Guide for Buyers and Sellers',
+    preview:
+      'Tree-lined streets, small-town charm and quick access to Miami. See home types and prices, parks, dining, schools and commute times in the Village Beautiful.',
+    titleEs: 'Vivir en Miami Shores: Guía del Vecindario para Compradores y Vendedores',
+    previewEs:
+      'Calles arboladas, encanto de pueblo pequeño y acceso rápido a Miami. Conozca los tipos de casas y precios, los parques, la gastronomía, las escuelas y los tiempos de traslado en la Village Beautiful.',
+  },
+  {
+    link: '/articles/best-time-to-sell-a-home-in-south-florida',
+    photo: '/articlephoto2.jpg',
+    photoAlt: 'Casa del sur de Florida en un soleado día de invierno',
+    label: 'Momento del Mercado',
+    title: 'Best Time to Sell a Home in South Florida: Does Winter Help?',
+    preview:
+      'Winter is a strong season to sell in South Florida. See how listing now compares with waiting for spring, plus a simple prep timeline and pricing tips.',
+    titleEs: 'El Mejor Momento para Vender una Casa en el Sur de Florida: ¿Ayuda el Invierno?',
+    previewEs:
+      'El invierno es una temporada sólida para vender en el sur de Florida. Vea cómo se compara listar ahora con esperar a la primavera, además de un cronograma sencillo de preparación y consejos de precio.',
+  },
+  {
+    link: '/articles/what-is-my-home-worth-in-miami-dade',
+    photo: '/articlephoto1.jpg',
+    photoAlt: 'Casa en Miami-Dade con un letrero de venta',
+    label: 'Guía para Vendedores',
+    title: 'What Is My Home Worth in Miami-Dade? 5 Ways to Find Out',
+    preview:
+      'Online estimates are a start, but they cannot see inside your home. Here are five ways to find out what your Miami-Dade home is really worth.',
+    titleEs: '¿Cuánto Vale mi Casa en Miami-Dade? 5 Maneras de Averiguarlo',
+    previewEs:
+      'Las estimaciones en línea son un comienzo, pero no pueden ver el interior de su casa. Estas son cinco maneras de averiguar cuánto vale realmente su casa de Miami-Dade.',
+  },
+]
+
 
 // ---- COLORS ----
 const GOLD = '#9a7429'
@@ -34,16 +120,7 @@ const LINE = '#e5e2dc'
 const BEIGE = '#f3f1ec'
 
 // ---- STYLES ----
-const pageStyle = { maxWidth: '740px', margin: '0 auto', padding: '56px 24px 80px' }
-
-const backLinkStyle = {
-  display: 'inline-block',
-  marginBottom: '28px',
-  fontSize: '15px',
-  color: GOLD,
-  textDecoration: 'none',
-  fontWeight: 600,
-}
+const pageStyle = { maxWidth: '1000px', margin: '0 auto', padding: '56px 24px 80px' }
 
 const eyebrowStyle = {
   fontSize: '13px',
@@ -55,94 +132,85 @@ const eyebrowStyle = {
 }
 
 const h1Style = {
-  fontSize: 'clamp(30px, 5vw, 44px)',
+  fontSize: 'clamp(32px, 5vw, 46px)',
   fontWeight: 700,
   lineHeight: 1.15,
   color: DARK,
-  marginBottom: '20px',
+  marginBottom: '16px',
 }
 
-const bylineStyle = {
-  fontSize: '15px',
-  color: GRAY,
-  paddingBottom: '28px',
-  marginBottom: '36px',
-  borderBottom: `1px solid ${LINE}`,
+const introStyle = {
+  fontSize: '19px',
+  lineHeight: 1.7,
+  color: TEXT,
+  maxWidth: '640px',
+  marginBottom: '48px',
 }
 
-const photoStyle = {
-  width: '100%',
-  height: 'auto',
-  borderRadius: '12px',
-  marginBottom: '36px',
+const gridStyle = {
+  display: 'grid',
+  gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))',
+  gap: '28px',
+}
+
+const cardStyle = {
   display: 'block',
+  textDecoration: 'none',
+  backgroundColor: '#ffffff',
+  border: `1px solid ${LINE}`,
+  borderRadius: '14px',
+  overflow: 'hidden',
+  boxShadow: '0 2px 10px rgba(0, 0, 0, 0.05)',
 }
 
-const h2Style = {
-  fontSize: '26px',
-  fontWeight: 700,
-  lineHeight: 1.25,
-  color: DARK,
-  marginTop: '48px',
-  marginBottom: '14px',
+const cardPhotoStyle = {
+  width: '100%',
+  aspectRatio: '16 / 10',
+  objectFit: 'cover',
+  display: 'block',
+  backgroundColor: BEIGE,
 }
 
-const h3Style = {
-  fontSize: '20px',
-  fontWeight: 700,
-  color: DARK,
-  marginTop: '28px',
+const cardBodyStyle = { padding: '24px' }
+
+const cardLabelStyle = {
+  fontSize: '12px',
+  fontWeight: 600,
+  letterSpacing: '0.16em',
+  textTransform: 'uppercase',
+  color: GOLD,
   marginBottom: '10px',
 }
 
-const pStyle = {
-  fontSize: '18px',
-  lineHeight: 1.75,
-  color: TEXT,
-  marginBottom: '20px',
-}
-
-const introStyle = { ...pStyle, fontSize: '20px', color: DARK }
-
-const listStyle = {
-  listStyleType: 'disc',
-  paddingLeft: '26px',
-  marginBottom: '20px',
-}
-
-const liStyle = {
-  fontSize: '18px',
-  lineHeight: 1.7,
-  color: TEXT,
+const cardTitleStyle = {
+  fontSize: '22px',
+  fontWeight: 700,
+  lineHeight: 1.3,
+  color: DARK,
   marginBottom: '12px',
 }
 
-const linkStyle = { color: GOLD, fontWeight: 600, textDecoration: 'underline' }
-
-const tipBoxStyle = {
-  backgroundColor: BEIGE,
-  border: `1px solid ${LINE}`,
-  borderLeft: `4px solid ${GOLD}`,
-  borderRadius: '8px',
-  padding: '18px 22px',
-  marginBottom: '24px',
-  fontSize: '17px',
+const cardPreviewStyle = {
+  fontSize: '16px',
   lineHeight: 1.65,
   color: TEXT,
+  marginBottom: '18px',
 }
 
-const ctaBoxStyle = {
+const cardLinkStyle = { fontSize: '15px', fontWeight: 600, color: GOLD }
+
+const bottomBoxStyle = {
   backgroundColor: BEIGE,
   border: `1px solid ${LINE}`,
   borderRadius: '12px',
-  padding: '36px 28px',
+  padding: '32px 28px',
   marginTop: '56px',
   textAlign: 'center',
 }
 
-const ctaTitleStyle = { fontSize: '24px', fontWeight: 700, color: DARK, marginBottom: '10px' }
+const bottomTitleStyle = { fontSize: '22px', fontWeight: 700, color: DARK, marginBottom: '8px' }
 
-const ctaTextStyle = { fontSize: '17px', lineHeight: 1.6, color: TEXT, marginBottom: '24px' }
+const bottomTextStyle = { fontSize: '16px', lineHeight: 1.6, color: TEXT, marginBottom: '20px' }
 
 const buttonStyle = {
   display: 'inline-block',
@@ -155,192 +223,45 @@ const buttonStyle = {
   textDecoration: 'none',
 }
 
-const noteStyle = { fontSize: '14px', color: GRAY, marginTop: '32px', lineHeight: 1.6 }
-
-function ArticlePage() {
+function ArticlesPageEs() {
   return (
     <main style={pageStyle}>
-      <a href="/es/articles" style={backLinkStyle}>
-        ← Todos los artículos
-      </a>
-
-      <p style={eyebrowStyle}>Momento de Vender</p>
-      <h1 style={h1Style}>¿Debe Poner Su Casa en Venta Durante las Fiestas?</h1>
-      <p style={bylineStyle}>Por Jose Anzola | Compass Real Estate | Sur de la Florida</p>
-
-      <img
-        src="/articlephoto7.jpg"
-        alt="Fachada acogedora de una casa con luces navideñas sencillas al anochecer"
-        style={photoStyle}
-      />
-
+      <p style={eyebrowStyle}>Jose Anzola · Compass</p>
+      <h1 style={h1Style}>Artículos</h1>
       <p style={introStyle}>
-        Vender una casa durante las fiestas sorprende a muchos propietarios.
-        Muchos piensan que finales de diciembre es una época sin movimiento y
-        deciden esperar hasta la primavera. La realidad es más equilibrada.
-        Publicar su casa durante las fiestas puede funcionar muy bien para la
-        propiedad adecuada y con el plan correcto, pero también puede no ser
-        buena idea si su agenda o su casa todavía no están listas. Así puede
-        decidir.
+        Respuestas directas y consejos prácticos para propietarios de
+        Miami-Dade y el sur de Florida que están pensando en vender.
       </p>
 
-      <h2 style={h2Style}>1. Ventajas y Desventajas de Publicar a Finales de Diciembre</h2>
-
-      <h3 style={h3Style}>Las ventajas</h3>
-      <ul style={listStyle}>
-        <li style={liStyle}>
-          <strong>Menos competencia:</strong> muchos vendedores esperan hasta
-          después del Año Nuevo, así que normalmente hay menos casas entre las
-          cuales elegir. Su propiedad puede destacar.
-        </li>
-        <li style={liStyle}>
-          <strong>Compradores motivados:</strong> las personas que siguen
-          buscando casa durante las fiestas suelen hablar en serio. Algunos se
-          están mudando, otros tienen días libres del trabajo y otros visitan el
-          sur de la Florida por la temporada y están listos para comprar.
-        </li>
-        <li style={liStyle}>
-          <strong>Excelente clima:</strong> los días secos y soleados del
-          invierno en el sur de la Florida hacen que las casas luzcan mejor,
-          tanto en persona como en las fotos.
-        </li>
-      </ul>
-
-      <h3 style={h3Style}>Las desventajas</h3>
-      <ul style={listStyle}>
-        <li style={liStyle}>
-          <strong>Agendas ocupadas:</strong> los viajes, las reuniones familiares
-          y los eventos pueden significar menos visitas en ciertos días.
-        </li>
-        <li style={liStyle}>
-          <strong>Respuestas más lentas:</strong> los prestamistas, las
-          compañías de título y los inspectores pueden tener horarios reducidos
-          durante las fiestas, lo que puede alargar algunas partes del proceso.
-        </li>
-        <li style={liStyle}>
-          <strong>Su propio calendario:</strong> mantener la casa lista para
-          mostrar mientras recibe a su familia o viaja requiere esfuerzo.
-        </li>
-      </ul>
-
-      <p style={pStyle}>
-        Para una visión más amplia sobre el mejor momento para vender, consulte
-        nuestra guía (en inglés):{' '}
-        <a href="/articles/best-time-to-sell-a-home-in-south-florida" style={linkStyle}>
-          el mejor momento para vender una casa en el sur de la Florida
-        </a>
-        .
-      </p>
-
-      <h2 style={h2Style}>2. Las Visitas Durante los Días Festivos</h2>
-      <p style={pStyle}>
-        La clave para las visitas durante las fiestas es la flexibilidad. Los
-        compradores tienen poco tiempo, así que mientras más fácil les haga ver
-        su casa, mejor. Algunos hábitos sencillos ayudan:
-      </p>
-      <ul style={listStyle}>
-        <li style={liStyle}>
-          Esté abierto a visitas con poco aviso, incluyendo las noches y los
-          fines de semana.
-        </li>
-        <li style={liStyle}>
-          Planifique con anticipación los días festivos más importantes. Decida
-          qué días no habrá visitas y deje que su agente comparta ese calendario
-          con tiempo.
-        </li>
-        <li style={liStyle}>
-          Mantenga la casa lista cada día: camas hechas, superficies despejadas
-          y la basura afuera.
-        </li>
-        <li style={liStyle}>
-          Ofrezca buenas fotos, videos y recorridos virtuales para los
-          compradores que estén de viaje o fuera de la ciudad.
-        </li>
-      </ul>
-      <div style={tipBoxStyle}>
-        <strong>Consejo:</strong> sea flexible también con las fechas límite de
-        las ofertas y con las fechas de cierre. Es normal que el proceso tome un
-        poco más de tiempo durante las fiestas, y un vendedor flexible resulta
-        atractivo para los compradores.
+      <div style={gridStyle}>
+        {articles.map((article) => {
+          // Is the Spanish version of this article published?
+          const hasSpanish = SPANISH_PAGES.includes(article.link)
+          return (
+            <a key={article.link} href={pageLink(article.link, 'es')} style={cardStyle}>
+              <img src={article.photo} alt={article.photoAlt} style={cardPhotoStyle} />
+              <div style={cardBodyStyle}>
+                <p style={cardLabelStyle}>{article.label}</p>
+                <p style={cardTitleStyle}>{hasSpanish ? article.titleEs : article.title}</p>
+                <p style={cardPreviewStyle}>{hasSpanish ? article.previewEs : article.preview}</p>
+                <span style={cardLinkStyle}>
+                  {hasSpanish ? 'Leer artículo →' : 'Leer artículo (en inglés) →'}
+                </span>
+              </div>
+            </a>
+          )
+        })}
       </div>
 
-      <h2 style={h2Style}>3. La Decoración Navideña: Lo Que Ayuda y Lo Que Perjudica</h2>
-      <p style={pStyle}>
-        Un toque festivo puede hacer que una casa se sienta acogedora. Demasiada
-        decoración puede distraer de la casa en sí. La meta es que los
-        compradores se imaginen sus propias fiestas aquí.
-      </p>
-
-      <h3 style={h3Style}>Lo que ayuda</h3>
-      <ul style={listStyle}>
-        <li style={liStyle}>
-          Detalles sencillos y de buen gusto, como una corona, luces blancas
-          suaves o un árbol pequeño.
-        </li>
-        <li style={liStyle}>
-          Colores neutros que combinen con el estilo de su casa.
-        </li>
-        <li style={liStyle}>
-          Iluminación cálida en el interior, con todas las lámparas y luces
-          encendidas durante las visitas.
-        </li>
-      </ul>
-
-      <h3 style={h3Style}>Lo que perjudica</h3>
-      <ul style={listStyle}>
-        <li style={liStyle}>
-          Exhibiciones grandes, figuras inflables o adornos que bloquean los
-          pasillos y esconden lo mejor de su casa.
-        </li>
-        <li style={liStyle}>
-          Decoración personal o religiosa muy marcada, que hace más difícil que
-          todos los compradores se imaginen viviendo allí.
-        </li>
-        <li style={liStyle}>
-          El desorden, los cables y las superficies llenas, que hacen que los
-          cuartos se vean más pequeños.
-        </li>
-        <li style={liStyle}>
-          Aromas navideños muy fuertes que pueden abrumar a los compradores.
-        </li>
-      </ul>
-      <p style={pStyle}>
-        Si va a tomar las fotos de la publicación, mantenga la decoración al
-        mínimo. Las fotos permanecen en internet mucho después de que terminan
-        las fiestas, y un estilo limpio y atemporal funciona durante todo el año.
-      </p>
-
-      <h2 style={h2Style}>4. Cómo Fijar el Precio con Menos Casas en Competencia</h2>
-      <p style={pStyle}>
-        Tener menos casas en competencia puede jugar a su favor, pero no es una
-        razón para fijar un precio demasiado alto. Los compradores siguen
-        comparando su casa con las ventas recientes, y un precio inflado puede
-        hacer que su propiedad se quede sin vender mientras se desvanece el
-        mejor interés inicial.
-      </p>
-      <p style={pStyle}>
-        Un buen precio empieza con las ventas comparables recientes en su
-        vecindario o edificio, las casas que están a la venta cerca de usted y
-        el estado y las características de su propiedad. Cuando hay menos
-        competencia, una casa con el precio correcto puede atraer atención
-        rápidamente.
-      </p>
-
-      <h2 style={h2Style}>5. Hable con Jose Sobre un Plan para Enero</h2>
-      <p style={pStyle}>
-        No tiene que elegir entre publicar ahora o esperar hasta la primavera.
-        Muchos vendedores aprovechan las fiestas para prepararse y luego
-        publican a principios de enero, cuando los compradores regresan al
-        mercado con nuevos planes para el año. De esa forma, su casa está lista,
-        las fotos están hechas y el precio está definido antes de que empiece la
-        siguiente ola de compradores.
-      </p>
-      <p style={pStyle}>
-        Como agente de bienes raíces con Compass en el sur de la Florida, puedo
-        evaluar su casa, su vecindario y sus metas, y ayudarle a decidir si
-        conviene publicar ahora o crear un plan para enero. Sin presión y sin
-        compromiso.
-      </p>
-
-      <div style={ctaBoxStyle}>
-        <p style={ctaTitleStyle}>¿Está pensando en vender?</p>
+      <div style={bottomBoxStyle}>
+        <p style={bottomTitleStyle}>¿Curiosidad por saber cuánto vale su casa?</p>
+        <p style={bottomTextStyle}>
+          Obtenga una valoración gratuita y sin compromiso de su casa con Jose.
+        </p>
+        <a href={pageLink('/contact', 'es')} style={buttonStyle}>
+          Obtener el Valor de mi Casa
+        </a>
+      </div>
+    </main>
+  )
+}
