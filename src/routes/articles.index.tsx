@@ -15,6 +15,15 @@ export const Route = createFileRoute('/articles/')({
 
 // ---- YOUR ARTICLES LIST (add new articles here later) ----
 const articles = [
+   {
+    link: '/articles/should-you-list-your-home-over-the-holidays',
+    photo: '/articlephoto7.jpg',
+    photoAlt: 'Welcoming home exterior with simple holiday lights at dusk',
+    label: 'Market Timing',
+    title: 'Should You List Your Home Over the Holidays?',
+    preview:
+      'Fewer competing homes and serious buyers, but busier schedules too. See the pros and cons of listing in late December, plus decor, showing and pricing tips.',
+  },
   {
     link: '/articles/selling-miami-home-to-international-buyers',
     photo: '/articlephoto6.jpg',
