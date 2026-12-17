@@ -9,7 +9,7 @@
   The header, footer, banner and Spanish Home page all read this list,
   so a menu or button only points to a Spanish page once it exists.
 */
-export const SPANISH_PAGES = ['/', '/sell', '/contact', '/about', '/buy', '/neighborhoods', '/aventura', '/buena-vista', '/coral-gables', '/doral', '/edgewater', '/miami-shores', '/miami-springs', '/shenandoah', '/silver-bluff', '/south-miami', '/the-roads', '/coral-ridge', '/hollywood', '/hallandale-beach', '/pembroke-pines', '/coral-springs', '/pompano-beach', '/davie', '/listings', '/testimonials', '/articles', '/articles/best-time-to-sell-a-home-in-south-florida', '/articles/should-you-list-your-home-over-the-holidays']
+export const SPANISH_PAGES = ['/', '/sell', '/contact', '/about', '/buy', '/neighborhoods', '/aventura', '/buena-vista', '/coral-gables', '/doral', '/edgewater', '/miami-shores', '/miami-springs', '/shenandoah', '/silver-bluff', '/south-miami', '/the-roads', '/coral-ridge', '/hollywood', '/hallandale-beach', '/pembroke-pines', '/coral-springs', '/pompano-beach', '/davie', '/listings', '/testimonials', '/articles', '/articles/best-time-to-sell-a-home-in-south-florida', '/articles/getting-your-miami-home-ready-to-sell-before-the-holidays', '/articles/living-in-miami-shores-neighborhood-guide', '/articles/should-you-list-your-home-over-the-holidays']
 
 export type Lang = 'en' | 'es'
 
