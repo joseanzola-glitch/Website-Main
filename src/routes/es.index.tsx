@@ -42,15 +42,15 @@ function HomeEs() {
   return (
     <div className="text-luxury-950 bg-white">
       <HeroSection />
-      <TrustStrip />
+      <TrustStrip lang="es" />
       <AboutPreviewSection />
-      <StatsBar />
+      <StatsBar lang="es" />
       <ServicesSection />
       <AreasWeServeSection />
       <SellerProcessSection />
       <BuyerProcessSection />
       <TestimonialsSection />
-      <CTABanner />
+      <CTABanner lang="es" />
     </div>
   )
 }
