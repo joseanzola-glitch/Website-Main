@@ -341,8 +341,30 @@
   </url>
   <url><loc>https://joseguillermoanzola.com/articles/selling-miami-home-to-international-buyers</loc></url>
   <url><loc>https://joseguillermoanzola.com/articles/selling-a-condo-in-miami</loc></url>
-  <url><loc>https://joseguillermoanzola.com/articles/getting-your-miami-home-ready-to-sell-before-the-holidays</loc></url>
-  <url><loc>https://joseguillermoanzola.com/articles/living-in-miami-shores-neighborhood-guide</loc></url>
+  <url>
+    <loc>https://joseguillermoanzola.com/articles/getting-your-miami-home-ready-to-sell-before-the-holidays</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://joseguillermoanzola.com/articles/getting-your-miami-home-ready-to-sell-before-the-holidays"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://joseguillermoanzola.com/es/articles/getting-your-miami-home-ready-to-sell-before-the-holidays"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://joseguillermoanzola.com/articles/getting-your-miami-home-ready-to-sell-before-the-holidays"/>
+  </url>
+  <url>
+    <loc>https://joseguillermoanzola.com/es/articles/getting-your-miami-home-ready-to-sell-before-the-holidays</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://joseguillermoanzola.com/articles/getting-your-miami-home-ready-to-sell-before-the-holidays"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://joseguillermoanzola.com/es/articles/getting-your-miami-home-ready-to-sell-before-the-holidays"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://joseguillermoanzola.com/articles/getting-your-miami-home-ready-to-sell-before-the-holidays"/>
+  </url>
+  <url>
+    <loc>https://joseguillermoanzola.com/articles/living-in-miami-shores-neighborhood-guide</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://joseguillermoanzola.com/articles/living-in-miami-shores-neighborhood-guide"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://joseguillermoanzola.com/es/articles/living-in-miami-shores-neighborhood-guide"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://joseguillermoanzola.com/articles/living-in-miami-shores-neighborhood-guide"/>
+  </url>
+  <url>
+    <loc>https://joseguillermoanzola.com/es/articles/living-in-miami-shores-neighborhood-guide</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://joseguillermoanzola.com/articles/living-in-miami-shores-neighborhood-guide"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://joseguillermoanzola.com/es/articles/living-in-miami-shores-neighborhood-guide"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://joseguillermoanzola.com/articles/living-in-miami-shores-neighborhood-guide"/>
+  </url>
   <url>
     <loc>https://joseguillermoanzola.com/articles/best-time-to-sell-a-home-in-south-florida</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://joseguillermoanzola.com/articles/best-time-to-sell-a-home-in-south-florida"/>
@@ -356,5 +378,17 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://joseguillermoanzola.com/articles/best-time-to-sell-a-home-in-south-florida"/>
   </url>
   <url><loc>https://joseguillermoanzola.com/articles/what-is-my-home-worth-in-miami-dade</loc></url>
+  <url>
+    <loc>https://joseguillermoanzola.com/articles/should-you-list-your-home-over-the-holidays</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://joseguillermoanzola.com/articles/should-you-list-your-home-over-the-holidays"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://joseguillermoanzola.com/es/articles/should-you-list-your-home-over-the-holidays"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://joseguillermoanzola.com/articles/should-you-list-your-home-over-the-holidays"/>
+  </url>
+  <url>
+    <loc>https://joseguillermoanzola.com/es/articles/should-you-list-your-home-over-the-holidays</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://joseguillermoanzola.com/articles/should-you-list-your-home-over-the-holidays"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://joseguillermoanzola.com/es/articles/should-you-list-your-home-over-the-holidays"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://joseguillermoanzola.com/articles/should-you-list-your-home-over-the-holidays"/>
+  </url>
 
 </urlset>
