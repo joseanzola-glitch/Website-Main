@@ -1,6 +1,6 @@
+
 import { Link, useLocation } from '@tanstack/react-router'
 import { FacebookIcon, InstagramIcon, LinkedInIcon, GoogleIcon } from './Icons'
-import { PRIVACY_POLICY_URL, TERMS_URL } from '../lib/legal'
 import { getLanguageInfo, pageLink } from '../lib/language'
 
 /*
@@ -53,7 +53,12 @@ export function Footer() {
   const { pathname } = useLocation()
   const { lang } = getLanguageInfo(pathname)
   const t = TEXT[lang]
+
   const homeLink = lang === 'es' ? '/es' : '/'
+  const privacyLink =
+    lang === 'es' ? '/es/privacy-policy' : '/privacy-policy'
+  const termsLink =
+    lang === 'es' ? '/es/terms-and-conditions' : '/terms-and-conditions'
 
   return (
     <footer className="bg-ivory-100 border-t border-luxury-950/10 pt-16 pb-10 px-6">
@@ -65,20 +70,42 @@ export function Footer() {
                 JA
               </div>
               <div>
-                <div className="text-luxury-950 font-semibold text-base">Jose Anzola</div>
-                <div className="text-gold-600 text-xs tracking-widest uppercase">Compass</div>
+                <div className="text-luxury-950 font-semibold text-base">
+                  Jose Anzola
+                </div>
+                <div className="text-gold-600 text-xs tracking-widest uppercase">
+                  Compass
+                </div>
               </div>
             </Link>
+
             <p className="text-luxury-500 text-sm max-w-md leading-relaxed mb-6">
               {t.tagline}
             </p>
+
             <div className="flex items-center gap-3">
               {[
-                  { icon: <InstagramIcon className="w-4 h-4" />, href: 'https://www.instagram.com/joseganzola/', label: 'Instagram' },
-                  { icon: <GoogleIcon className="w-4 h-4" />, href: 'https://share.google/2FjYHiwE7J4ev4Uyx', label: 'Google' },
-                  { icon: <LinkedInIcon className="w-4 h-4" />, href: 'https://www.linkedin.com/in/jose-anzola/', label: 'LinkedIn' },
-                  { icon: <FacebookIcon className="w-4 h-4" />, href: 'https://www.facebook.com/profile.php?id=61575098395033', label: 'Facebook' },
-                ].map((s) => (
+                {
+                  icon: <InstagramIcon className="w-4 h-4" />,
+                  href: 'https://www.instagram.com/joseganzola/',
+                  label: 'Instagram',
+                },
+                {
+                  icon: <GoogleIcon className="w-4 h-4" />,
+                  href: 'https://share.google/2FjYHiwE7J4ev4Uyx',
+                  label: 'Google',
+                },
+                {
+                  icon: <LinkedInIcon className="w-4 h-4" />,
+                  href: 'https://www.linkedin.com/in/jose-anzola/',
+                  label: 'LinkedIn',
+                },
+                {
+                  icon: <FacebookIcon className="w-4 h-4" />,
+                  href: 'https://www.facebook.com/profile.php?id=61575098395033',
+                  label: 'Facebook',
+                },
+              ].map((s) => (
                 <a
                   key={s.label}
                   href={s.href}
@@ -94,25 +121,74 @@ export function Footer() {
           </div>
 
           <div>
-            <div className="text-luxury-950 font-semibold mb-4 tracking-wide text-sm uppercase">{t.explore}</div>
+            <div className="text-luxury-950 font-semibold mb-4 tracking-wide text-sm uppercase">
+              {t.explore}
+            </div>
             <ul className="space-y-2.5 text-sm text-luxury-500">
-              <li><Link to={pageLink('/sell', lang)} className="hover:text-gold-600 transition">{t.sell}</Link></li>
-              <li><Link to={pageLink('/buy', lang)} className="hover:text-gold-600 transition">{t.buy}</Link></li>
-              <li><Link to={pageLink('/listings', lang)} className="hover:text-gold-600 transition">{t.listings}</Link></li>
-              <li><Link to={pageLink('/articles', lang)} className="hover:text-gold-600 transition">{t.articles}</Link></li>
-              <li><Link to={pageLink('/about', lang)} className="hover:text-gold-600 transition">{t.about}</Link></li>
-              <li><Link to={pageLink('/testimonials', lang)} className="hover:text-gold-600 transition">{t.testimonials}</Link></li>
-              <li><Link to={pageLink('/contact', lang)} className="hover:text-gold-600 transition">{t.contactJose}</Link></li>
+              <li>
+                <Link to={pageLink('/sell', lang)} className="hover:text-gold-600 transition">
+                  {t.sell}
+                </Link>
+              </li>
+              <li>
+                <Link to={pageLink('/buy', lang)} className="hover:text-gold-600 transition">
+                  {t.buy}
+                </Link>
+              </li>
+              <li>
+                <Link to={pageLink('/listings', lang)} className="hover:text-gold-600 transition">
+                  {t.listings}
+                </Link>
+              </li>
+              <li>
+                <Link to={pageLink('/articles', lang)} className="hover:text-gold-600 transition">
+                  {t.articles}
+                </Link>
+              </li>
+              <li>
+                <Link to={pageLink('/about', lang)} className="hover:text-gold-600 transition">
+                  {t.about}
+                </Link>
+              </li>
+              <li>
+                <Link to={pageLink('/testimonials', lang)} className="hover:text-gold-600 transition">
+                  {t.testimonials}
+                </Link>
+              </li>
+              <li>
+                <Link to={pageLink('/contact', lang)} className="hover:text-gold-600 transition">
+                  {t.contactJose}
+                </Link>
+              </li>
             </ul>
           </div>
 
           <div>
-            <div className="text-luxury-950 font-semibold mb-4 tracking-wide text-sm uppercase">{t.contact}</div>
+            <div className="text-luxury-950 font-semibold mb-4 tracking-wide text-sm uppercase">
+              {t.contact}
+            </div>
             <ul className="space-y-2.5 text-sm text-luxury-500">
-              <li><a href="tel:+13059045613" className="hover:text-gold-600 transition">(305) 904-5613</a></li>
-              <li><a href="mailto:jose.anzola@compass.com" className="hover:text-gold-600 transition">jose.anzola@compass.com</a></li>
+              <li>
+                <a href="tel:+13059045613" className="hover:text-gold-600 transition">
+                  (305) 904-5613
+                </a>
+              </li>
+              <li>
+                <a href="mailto:jose.anzola@compass.com" className="hover:text-gold-600 transition">
+                  jose.anzola@compass.com
+                </a>
+              </li>
               <li>{t.location}</li>
-              <li><a href="https://calendar.app.google/ZShjrGpbacHPYxZR9" target="_blank" rel="noopener noreferrer" className="hover:text-gold-600 transition">{t.consultation}</a></li>
+              <li>
+                <a
+                  href="https://calendar.app.google/ZShjrGpbacHPYxZR9"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-gold-600 transition"
+                >
+                  {t.consultation}
+                </a>
+              </li>
             </ul>
           </div>
         </div>
@@ -121,11 +197,20 @@ export function Footer() {
           <p className="text-luxury-500 text-xs text-center md:text-left">
             &copy; {new Date().getFullYear()} Jose Anzola. {t.rights} &middot; Compass
           </p>
+
           <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs text-luxury-500">
-            <Link to="/privacy-policy" className="hover:text-gold-600 transition">{t.privacy}</Link>
-            <span className="text-luxury-950/20" aria-hidden="true">|</span>
-            <Link to="/terms-and-conditions" className="hover:text-gold-600 transition">{t.terms}</Link>
-            <span className="text-luxury-950/20 hidden sm:inline" aria-hidden="true">|</span>
+            <Link to={privacyLink} className="hover:text-gold-600 transition">
+              {t.privacy}
+            </Link>
+            <span className="text-luxury-950/20" aria-hidden="true">
+              |
+            </span>
+            <Link to={termsLink} className="hover:text-gold-600 transition">
+              {t.terms}
+            </Link>
+            <span className="text-luxury-950/20 hidden sm:inline" aria-hidden="true">
+              |
+            </span>
             <span>{t.equalHousing}</span>
           </div>
         </div>
