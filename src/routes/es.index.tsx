@@ -1,34 +1,28 @@
-export const config = { runtime: 'html' };
+
+export const config = { runtime: 'html' }
 import { Link, createFileRoute } from '@tanstack/react-router'
 import {
   ArrowRightIcon,
   AwardIcon,
-  CalendarIcon,
-  CalculatorIcon,
-  ChatIcon,
   CheckIcon,
   HomeIcon,
-  PhoneIcon,
   QuoteIcon,
-  SearchIcon,
   StarIcon,
 } from '../components/Icons'
-import { CTABanner, StatsBar, TrustStrip, FeatureTile } from '../components/Sections'
+import { CTABanner, StatsBar, TrustStrip } from '../components/Sections'
 
 /*
   PAGE LINKS
-  The Spanish versions of these pages don't exist yet, so for now every
-  link points to the English page. When a Spanish page is created
-  (for example /es/sell), change the matching line below. Nothing else
-  in this file needs to change.
+  All links point to their Spanish versions to keep visitors
+  within the Spanish website.
 */
 const LINKS = {
-  listings: '/listings',
-  about: '/about',
-  sell: '/sell',
-  buy: '/buy',
-  contact: '/contact',
-  testimonials: '/testimonials',
+  listings: '/es/listings',
+  about: '/es/about',
+  sell: '/es/sell',
+  buy: '/es/buy',
+  contact: '/es/contact',
+  testimonials: '/es/testimonials',
 }
 
 export const Route = createFileRoute('/es/')({
@@ -66,9 +60,7 @@ function HomeEs() {
 function HeroSection() {
   return (
     <section className="relative min-h-[92vh] flex items-center overflow-hidden -mt-[72px] pt-[72px]">
-      {/* Miami skyline aerial drone background */}
       <div className="absolute inset-0">
-        {/* Pure white underlay so any loading gap matches the light aesthetic */}
         <div className="absolute inset-0 bg-white" />
 
         <video
@@ -86,10 +78,7 @@ function HeroSection() {
           />
         </video>
 
-        {/* Clean Luxury Light Overlay: Keeps text perfectly readable without a heavy black mask */}
         <div className="absolute inset-0 bg-gradient-to-r from-white/80 via-white/40 to-transparent" />
-
-        {/* Subtle bottom fade so the video blends cleanly into the white page sections below */}
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-white" />
         <div className="absolute inset-0 hero-grid opacity-5" />
       </div>
@@ -141,7 +130,6 @@ function HeroSection() {
         </div>
       </div>
 
-      {/* Bottom fade into page */}
       <div className="absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-t from-white to-transparent z-[5]" />
     </section>
   )
@@ -299,7 +287,7 @@ function ServicesSection() {
   )
 }
 
-/* ── SELLER PROCESS (3 phases) ─────────────────────────────── */
+/* ── SELLER PROCESS ────────────────────────────────────────── */
 
 function SellerProcessSection() {
   const phases = [
@@ -379,7 +367,7 @@ function SellerProcessSection() {
   )
 }
 
-/* ── BUYER PROCESS (5 steps) ───────────────────────────────── */
+/* ── BUYER PROCESS ─────────────────────────────────────────── */
 
 function BuyerProcessSection() {
   const steps = [
@@ -425,7 +413,7 @@ function BuyerProcessSection() {
   )
 }
 
-/* ── TESTIMONIALS (written) ────────────────────────────────── */
+/* ── TESTIMONIALS ──────────────────────────────────────────── */
 
 function TestimonialsSection() {
   const testimonials = [
