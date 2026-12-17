@@ -1,25 +1,16 @@
+
 import { Link } from '@tanstack/react-router'
-import { ArrowRightIcon, PhoneIcon, CalendarIcon, HomeIcon } from './Icons'
+import { ArrowRightIcon, CalendarIcon, HomeIcon } from './Icons'
 
-/*
-  LANGUAGE SUPPORT
-  CTABanner, StatsBar and TrustStrip now accept an optional "lang" setting.
-  - No setting (or lang="en")  -> English, exactly as before
-  - lang="es"                  -> Spanish
-
-  The English pages don't need any change.
-*/
 type Lang = 'en' | 'es'
 
 /*
   SPANISH PAGE LINKS
-  The Spanish Sell and Contact pages don't exist yet, so for now the
-  Spanish banner points to the English pages. When they are created,
-  change these two lines to '/es/sell' and '/es/contact'.
+  These links keep Spanish visitors on the Spanish website.
 */
 const SPANISH_LINKS = {
-  sell: '/sell',
-  contact: '/contact',
+  sell: '/es/sell',
+  contact: '/es/contact',
 }
 
 const TEXT = {
@@ -138,13 +129,18 @@ export function CTABanner({ lang = 'en' }: { lang?: Lang }) {
 
 export function StatsBar({ lang = 'en' }: { lang?: Lang }) {
   const stats = TEXT[lang].stats
+
   return (
     <section className="border-y border-luxury-950/10 bg-ivory-100">
       <div className="max-w-6xl mx-auto px-6 py-10 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
         {stats.map((stat) => (
           <div key={stat.label}>
-            <div className="text-gradient-gold text-3xl md:text-4xl font-serif font-bold mb-2">{stat.value}</div>
-            <div className="text-luxury-500 text-xs font-medium uppercase tracking-[0.15em]">{stat.label}</div>
+            <div className="text-gradient-gold text-3xl md:text-4xl font-serif font-bold mb-2">
+              {stat.value}
+            </div>
+            <div className="text-luxury-500 text-xs font-medium uppercase tracking-[0.15em]">
+              {stat.label}
+            </div>
           </div>
         ))}
       </div>
@@ -154,6 +150,7 @@ export function StatsBar({ lang = 'en' }: { lang?: Lang }) {
 
 export function TrustStrip({ lang = 'en' }: { lang?: Lang }) {
   const [compass, licensed, honoree, investor, housing] = TEXT[lang].trust
+
   return (
     <div className="border-t border-luxury-950/10 bg-white">
       <div className="max-w-6xl mx-auto px-6 py-8 flex flex-wrap items-center justify-center gap-x-10 gap-y-4 text-luxury-400 text-xs tracking-widest uppercase font-medium">
