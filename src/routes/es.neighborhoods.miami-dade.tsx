@@ -1,7 +1,9 @@
+
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { ArrowRightIcon } from '../components/Icons'
 
 export const Route = createFileRoute('/es/neighborhoods/miami-dade')({
+  component: MiamiDadeNeighborhoods,
   head: () => ({
     meta: [
       {
@@ -10,236 +12,327 @@ export const Route = createFileRoute('/es/neighborhoods/miami-dade')({
       {
         name: 'description',
         content:
-          'Explore vecindarios de Miami-Dade, Florida, incluyendo Coral Gables, Miami Shores, Aventura, Doral y más. Descubra comunidades y oportunidades inmobiliarias con Jose Anzola, Compass.',
+          'Explore 11 vecindarios de Miami-Dade, conozca sus comunidades y descubra oportunidades inmobiliarias con Jose Anzola de Compass.',
       },
       {
         property: 'og:title',
-        content: 'Guía de Vecindarios de Miami-Dade | Jose Anzola',
+        content: 'Vecindarios de Miami-Dade | Jose Anzola, Compass',
       },
       {
         property: 'og:description',
         content:
-          'Conozca las comunidades y los vecindarios de Miami-Dade County.',
+          'Descubra 11 comunidades de Miami-Dade y explore oportunidades inmobiliarias locales con Jose Anzola de Compass.',
       },
-      { property: 'og:type', content: 'website' },
     ],
   }),
-  component: MiamiDadeNeighborhoodsPage,
 })
 
 const neighborhoods = [
   {
     name: 'Shenandoah',
+    location: 'Miami, Florida',
     description:
-      'Un vecindario residencial con encanto, conocido por sus casas tradicionales, calles arboladas y ubicación conveniente cerca de Coral Gables y el centro de Miami.',
+      'Carácter histórico, calles residenciales consolidadas y casas con diseños distintivos.',
     image: '/images/neighborhoods/shenandoah.jpg',
-    imageAlt: 'Casas y calles arboladas en Shenandoah',
     link: '/es/shenandoah',
   },
   {
     name: 'The Roads',
+    location: 'Miami, Florida',
     description:
-      'Una comunidad residencial tranquila con calles arboladas, arquitectura variada y fácil acceso a Brickell, Downtown Miami y Coconut Grove.',
+      'Calles arboladas y vida residencial cerca de Brickell y Downtown Miami.',
     image: '/images/neighborhoods/the-roads.jpg',
-    imageAlt: 'Residencias en el vecindario The Roads',
     link: '/es/the-roads',
   },
   {
     name: 'Silver Bluff',
+    location: 'Miami, Florida',
     description:
-      'Un vecindario establecido con una combinación de casas unifamiliares, calles residenciales y una ubicación central cerca de Coconut Grove y Coral Gables.',
+      'Una comunidad residencial establecida cerca de Coral Way y Coconut Grove.',
     image: '/images/neighborhoods/silver-bluff.jpg',
-    imageAlt: 'Casas residenciales en Silver Bluff',
     link: '/es/silver-bluff',
   },
   {
     name: 'Coral Gables',
+    location: 'Coral Gables, Florida',
     description:
-      'Conocida por su arquitectura mediterránea, calles hermosas, espacios verdes y una atractiva combinación de residencias, tiendas y restaurantes.',
+      'Arquitectura de inspiración mediterránea, calles hermosas y casas con carácter propio.',
     image: '/images/neighborhoods/coral-gables.jpg',
-    imageAlt: 'Arquitectura y vegetación tropical en Coral Gables',
     link: '/es/coral-gables',
   },
   {
     name: 'Doral',
+    location: 'Doral, Florida',
     description:
-      'Una ciudad dinámica con comunidades planificadas, campos de golf, centros comerciales y una amplia variedad de opciones residenciales.',
+      'Modernas comunidades residenciales, parques, tiendas, restaurantes y un estilo de vida dinámico.',
     image: '/images/neighborhoods/doral.jpg',
-    imageAlt: 'Comunidad residencial en Doral',
     link: '/es/doral',
   },
   {
     name: 'Buena Vista',
+    location: 'Miami, Florida',
     description:
-      'Una zona residencial con carácter histórico, casas con personalidad y una ubicación cercana al Design District, Midtown y otras áreas de Miami.',
+      'Casas históricas, calles arboladas y encanto residencial cerca del Miami Design District.',
     image: '/images/neighborhoods/buena-vista.jpg',
-    imageAlt: 'Casas y vegetación en Buena Vista',
     link: '/es/buena-vista',
   },
   {
     name: 'Edgewater',
+    location: 'Miami, Florida',
     description:
-      'Una comunidad urbana frente a la bahía, conocida por sus condominios, vistas al agua, parques y cercanía a Downtown y Midtown Miami.',
+      'Condominios frente al agua, vistas a Biscayne Bay y un estilo de vida urbano cerca de Downtown Miami.',
     image: '/images/neighborhoods/edgewater.jpg',
-    imageAlt: 'Edificios residenciales junto a la bahía en Edgewater',
     link: '/es/edgewater',
   },
   {
     name: 'Miami Shores',
+    location: 'Miami Shores, Florida',
     description:
-      'Un vecindario residencial apreciado por sus calles arboladas, casas con jardines amplios y ambiente tranquilo, sin alejarse de la ciudad.',
+      'Calles residenciales consolidadas, arquitectura distintiva y encanto comunitario cerca de Biscayne Bay.',
     image: '/images/neighborhoods/miami-shores.jpg',
-    imageAlt: 'Casa rodeada de árboles en Miami Shores',
     link: '/es/miami-shores',
   },
   {
     name: 'Aventura',
+    location: 'Aventura, Florida',
     description:
-      'Una comunidad conocida por sus condominios, campos de golf, centros comerciales y ubicación conveniente entre Miami y Fort Lauderdale.',
+      'Residencias frente al agua, comunidades de condominios, tiendas exclusivas y comodidad cerca de la costa.',
     image: '/images/neighborhoods/aventura.jpg',
-    imageAlt: 'Edificios residenciales en Aventura',
     link: '/es/aventura',
   },
   {
     name: 'South Miami',
+    location: 'South Miami, Florida',
     description:
-      'Una comunidad con ambiente de pueblo, calles residenciales, restaurantes locales y acceso conveniente a Coral Gables y otras zonas del sur de Miami.',
+      'Calles residenciales arboladas, restaurantes locales y un centro vibrante con fácil acceso al transporte.',
     image: '/images/neighborhoods/south-miami.jpg',
-    imageAlt: 'Zona residencial de South Miami',
     link: '/es/south-miami',
   },
   {
     name: 'Miami Springs',
+    location: 'Miami Springs, Florida',
     description:
-      'Una ciudad residencial con arquitectura distintiva, calles tranquilas y un ambiente comunitario cerca del aeropuerto y del centro de Miami.',
+      'Arquitectura histórica, vecindarios residenciales establecidos y una identidad comunitaria distintiva.',
     image: '/images/neighborhoods/miami-springs.jpg',
-    imageAlt: 'Casa y paisaje residencial en Miami Springs',
     link: '/es/miami-springs',
   },
 ]
 
-function MiamiDadeNeighborhoodsPage() {
+function MiamiDadeNeighborhoods() {
   return (
-    <main className="bg-white text-luxury-950">
-      <section className="bg-ivory-50 px-6 py-20 md:py-28">
-        <div className="mx-auto max-w-5xl text-center">
-          <p className="mb-5 text-xs font-semibold uppercase tracking-[0.3em] text-gold-700">
-            Guía de Vecindarios de Miami-Dade
-          </p>
+    <div className="bg-white text-luxury-950">
 
-          <h1 className="font-serif text-4xl leading-tight md:text-6xl">
-            Explore las Comunidades de Miami-Dade
-          </h1>
+      {/* Page Introduction */}
+      <section className="py-20 md:py-24 px-6">
+        <div className="max-w-5xl mx-auto text-center">
 
-          <div className="mx-auto my-8 h-px w-20 bg-gold-600" />
-
-          <p className="mx-auto max-w-3xl text-base leading-8 text-gray-600 md:text-lg">
-            Desde vecindarios históricos y calles arboladas hasta comunidades
-            urbanas y propiedades frente al agua, Miami-Dade ofrece una gran
-            variedad de estilos de vida. Explore nuestras guías para conocer
-            mejor cada comunidad.
-          </p>
-        </div>
-      </section>
-
-      <section className="px-6 py-10">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4">
-          <Link
-            to="/es/neighborhoods"
-            className="text-sm font-semibold text-gold-700 transition-colors hover:text-gold-800"
-          >
-            ← Todos los Condados
-          </Link>
-
-          <Link
-            to="/es/neighborhoods/broward"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-gold-700 transition-colors hover:text-gold-800"
-          >
-            Explorar Broward County
-            <ArrowRightIcon />
-          </Link>
-        </div>
-      </section>
-
-      <section className="px-6 pb-20 md:pb-28">
-        <div className="mx-auto max-w-6xl">
-          <div className="mb-10">
-            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.25em] text-gold-700">
-              11 Vecindarios para Descubrir
-            </p>
-            <h2 className="font-serif text-3xl md:text-4xl">
-              Encuentre su Lugar en Miami-Dade
-            </h2>
+          <div className="text-gold-600 font-semibold uppercase tracking-[0.2em] text-xs mb-4">
+            Explore el Sur de Florida
           </div>
 
-          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="gold-divider mx-auto mb-6" />
+
+          <h1 className="font-serif text-4xl md:text-6xl font-bold mb-6">
+            Explore los Vecindarios
+            <span className="block text-gradient-gold mt-2">
+              de Miami-Dade
+            </span>
+          </h1>
+
+          <p className="text-luxury-600 text-lg leading-relaxed max-w-3xl mx-auto">
+            Desde comunidades residenciales históricas y calles arboladas
+            hasta propiedades frente al agua y casas de lujo, Miami-Dade
+            ofrece una gran variedad de vecindarios y estilos de vida.
+            Descubra estas comunidades y explore oportunidades inmobiliarias
+            en todo el condado.
+          </p>
+
+        </div>
+      </section>
+
+      {/* County Switcher */}
+      <section className="px-6 pb-12">
+        <div className="max-w-3xl mx-auto">
+
+          <p className="text-center text-xs uppercase tracking-[0.2em] text-luxury-500 font-semibold mb-5">
+            Explore Vecindarios por Condado
+          </p>
+
+          <div className="grid grid-cols-2 gap-3 max-w-xl mx-auto">
+
+            <div className="bg-gold-600 text-white rounded-lg py-4 px-3 text-center font-semibold shadow-md">
+              Condado de Miami-Dade
+            </div>
+
+            <Link
+              to="/es/neighborhoods/broward"
+              className="bg-white border border-gold-600 text-gold-600 rounded-lg py-4 px-3 text-center font-semibold hover:bg-gold-50 transition-colors"
+            >
+              Condado de Broward
+              <ArrowRightIcon className="inline w-4 h-4 ml-2" />
+            </Link>
+
+          </div>
+
+        </div>
+      </section>
+
+      {/* Neighborhood Cards */}
+      <section className="ivory-bg py-16 md:py-24 px-6">
+
+        <div className="max-w-6xl mx-auto">
+
+          <div className="text-center mb-12">
+
+            <h2 className="font-serif text-3xl md:text-4xl font-bold mb-5">
+              Descubra las Comunidades de Miami-Dade
+            </h2>
+
+            <p className="text-luxury-600 text-lg max-w-2xl mx-auto leading-relaxed">
+              Explore 11 comunidades distintivas, cada una con su propio
+              carácter residencial, estilo de vida y oportunidades
+              inmobiliarias.
+            </p>
+
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-8">
+
             {neighborhoods.map((neighborhood) => (
               <Link
                 key={neighborhood.name}
                 to={neighborhood.link as any}
-                className="group overflow-hidden rounded-sm border border-gray-200 bg-white transition-shadow duration-300 hover:shadow-xl"
+                className="group block bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300"
               >
-                <div className="aspect-[4/3] overflow-hidden">
+
+                <div className="relative aspect-[4/3] overflow-hidden bg-luxury-100">
+
                   <img
                     src={neighborhood.image}
-                    alt={neighborhood.imageAlt}
+                    alt={`${neighborhood.name}, vecindario en el condado de Miami-Dade, Florida`}
                     loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
+
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent" />
+
+                  <div className="absolute bottom-6 left-6 right-6 text-white">
+
+                    <p className="text-xs uppercase tracking-[0.2em] mb-2 text-white/80">
+                      {neighborhood.location}
+                    </p>
+
+                    <h3 className="font-serif text-3xl md:text-4xl font-bold">
+                      {neighborhood.name}
+                    </h3>
+
+                  </div>
+
                 </div>
 
-                <div className="p-6">
-                  <h3 className="mb-3 font-serif text-2xl">
-                    {neighborhood.name}
-                  </h3>
+                <div className="p-6 md:p-8">
 
-                  <p className="mb-5 text-sm leading-7 text-gray-600">
+                  <p className="text-luxury-600 leading-relaxed mb-5">
                     {neighborhood.description}
                   </p>
 
-                  <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-gold-700">
-                    Explorar Vecindario
-                    <ArrowRightIcon />
-                  </span>
+                  <div className="flex items-center gap-2 text-gold-600 font-semibold text-sm">
+                    Explore el Vecindario
+                    <ArrowRightIcon className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                  </div>
+
                 </div>
+
               </Link>
             ))}
+
           </div>
+
         </div>
+
       </section>
 
-      <section className="bg-luxury-950 px-6 py-16 text-white md:py-20">
-        <div className="mx-auto max-w-4xl text-center">
-          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.25em] text-gold-400">
-            Orientación Inmobiliaria Local
-          </p>
+      {/* Neighborhood Directory */}
+      <section className="py-16 md:py-20 px-6 bg-white">
 
-          <h2 className="font-serif text-3xl leading-tight md:text-4xl">
-            ¿Está Listo para Comprar o Vender en Miami-Dade?
+        <div className="max-w-6xl mx-auto">
+
+          <h2 className="font-serif text-3xl md:text-4xl font-bold mb-5 text-center">
+            Directorio Inmobiliario de Miami-Dade
           </h2>
 
-          <p className="mx-auto mt-6 max-w-2xl text-sm leading-7 text-white/70">
-            Reciba orientación sobre el mercado local y descubra cómo dar el
-            siguiente paso con confianza.
+          <p className="text-luxury-600 text-lg text-center max-w-3xl mx-auto mb-10">
+            Conozca más sobre los mercados inmobiliarios locales y las
+            oportunidades para comprar o vender una propiedad en estas
+            comunidades de Miami-Dade.
           </p>
 
-          <div className="mt-9 flex flex-col justify-center gap-4 sm:flex-row">
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+
+            {neighborhoods.map((neighborhood) => (
+              <Link
+                key={neighborhood.name}
+                to={neighborhood.link as any}
+                className="text-gold-600 font-semibold hover:underline py-2"
+              >
+                Bienes Raíces en {neighborhood.name} →
+              </Link>
+            ))}
+
+          </div>
+
+        </div>
+
+      </section>
+
+      {/* Seller CTA */}
+      <section className="py-20 md:py-24 px-6">
+
+        <div className="max-w-4xl mx-auto text-center">
+
+          <div className="gold-divider mx-auto mb-6" />
+
+          <h2 className="font-serif text-3xl md:text-5xl font-bold mb-6">
+            ¿Está pensando en vender su propiedad en Miami-Dade?
+          </h2>
+
+          <p className="text-luxury-600 text-lg leading-relaxed mb-6">
+            Vender una propiedad en Miami-Dade requiere más que simplemente
+            ponerla en el mercado. Cada vecindario tiene sus propias
+            condiciones de mercado, expectativas de los compradores y
+            oportunidades.
+          </p>
+
+          <p className="text-luxury-600 text-lg leading-relaxed mb-10">
+            Jose Anzola de Compass ayuda a los propietarios a comprender
+            el posible valor de mercado de su propiedad, evaluar la
+            competencia local y desarrollar una estrategia de venta
+            personalizada.
+          </p>
+
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+
             <Link
-              to="/es/buy"
-              className="inline-flex items-center justify-center border border-gold-500 bg-gold-600 px-8 py-4 text-xs font-semibold uppercase tracking-[0.18em] text-white transition-colors hover:bg-gold-700"
+              to="/es/seller-valuation"
+              className="btn-gold px-8 py-4 rounded-lg text-base"
             >
-              Comprar una Propiedad
+              Descubra Cuánto Vale Mi Propiedad
+              <ArrowRightIcon className="w-4 h-4 ml-2" />
             </Link>
 
             <Link
-              to="/es/sell"
-              className="inline-flex items-center justify-center border border-white/40 px-8 py-4 text-xs font-semibold uppercase tracking-[0.18em] text-white transition-colors hover:border-white hover:bg-white/10"
+              to="/es/contact"
+              className="btn-gold-outline px-8 py-4 rounded-lg text-base"
             >
-              Vender una Propiedad
+              Hable con Jose sobre la Venta
             </Link>
+
           </div>
+
         </div>
+
       </section>
-    </main>
+
+    </div>
   )
 }
