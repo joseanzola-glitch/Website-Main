@@ -340,7 +340,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://joseguillermoanzola.com/articles"/>
   </url>
   <url><loc>https://joseguillermoanzola.com/articles/selling-miami-home-to-international-buyers</loc></url>
-  <url><loc>https://joseguillermoanzola.com/articles/selling-a-condo-in-miami</loc></url>
+  <url>
+    <loc>https://joseguillermoanzola.com/articles/selling-a-condo-in-miami</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://joseguillermoanzola.com/articles/selling-a-condo-in-miami"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://joseguillermoanzola.com/es/articles/selling-a-condo-in-miami"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://joseguillermoanzola.com/articles/selling-a-condo-in-miami"/>
+  </url>
+  <url>
+    <loc>https://joseguillermoanzola.com/es/articles/selling-a-condo-in-miami</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://joseguillermoanzola.com/articles/selling-a-condo-in-miami"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://joseguillermoanzola.com/es/articles/selling-a-condo-in-miami"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://joseguillermoanzola.com/articles/selling-a-condo-in-miami"/>
+  </url>
   <url>
     <loc>https://joseguillermoanzola.com/articles/getting-your-miami-home-ready-to-sell-before-the-holidays</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://joseguillermoanzola.com/articles/getting-your-miami-home-ready-to-sell-before-the-holidays"/>
